@@ -1140,10 +1140,10 @@
             <div class="thumb">
               <span class="kind-tag" style="background:${tagColor}">${tagText}</span>
               <button class="wish-btn" data-wish="${u.id}" aria-label="찜하기">${wished ? '❤️' : '🤍'}</button>
-              ${itemSVG(u.title, u.safeParcel ? '#0e7a4d' : '#d98a16')}
+              ${u.photo ? `<img src="${u.photo}" alt="${u.title}" style="width:100%; height:100%; object-fit:cover;">` : itemSVG(u.title, u.safeParcel ? '#0e7a4d' : '#d98a16')}
             </div>
             <div class="card-body">
-              <div class="maker-line">${sampleTag(u)}📍 ${u.dong} · ${u.seller}</div>
+              <div class="maker-line">${sampleTag(u)}${u.cond === 'new' ? '<span style="display:inline-block; background:#e0f2fe; color:#0369a1; font-size:10px; font-weight:800; padding:1px 5px; border-radius:5px; margin-right:4px;">새상품</span>' : ''}📍 ${u.dong} · ${u.seller}</div>
               <h3 class="item-title">${u.title}</h3>
               <div class="retail-line">${retailBadge} (정가 ${u.retailPrice.toLocaleString()}원)</div>
               <div class="price-row">
@@ -1280,8 +1280,9 @@
         <h2 class="sheet-title">${u.title}</h2>
         <button class="close-btn" id="closeSheetBtn">✕</button>
       </div>
+      ${u.photo ? `<img src="${u.photo}" alt="${u.title}" style="width:100%; max-height:240px; object-fit:cover; border-radius:12px; margin-bottom:12px;">` : ''}
       <div class="detail-box">
-        <div style="font-size:12px; color:var(--muted); font-weight:700;">📍 ${u.dong} · 판매자 ${u.seller} · ${u.kind}</div>
+        <div style="font-size:12px; color:var(--muted); font-weight:700;">${u.cond === 'new' ? '🆕 새상품 · ' : '♻️ 중고상품 · '}📍 ${u.dong} · 판매자 ${u.seller} · ${u.kind}</div>
         <div style="font-size:22px; font-weight:800; margin:6px 0;">${u.price.toLocaleString()}원</div>
         <div style="font-size:12px; color:var(--safe); font-weight:700; margin-bottom:6px;">✅ 플미 차단 인증 · 공식 정가 ${u.retailPrice.toLocaleString()}원 이하</div>
         <div style="font-size:13px; color:var(--ink);">${u.desc}</div>
@@ -2114,14 +2115,20 @@
 
   function openUsedPostSheet() {
     const kinds = Object.keys(RETAIL_DB);
+    let cond = 'new';
+    let photoData = '';
     openSheet(`
       <div class="sheet-top">
-        <h2 class="sheet-title">⚾ 야구 중고 물품 올리기</h2>
+        <h2 class="sheet-title">⚾ 야구 물품 올리기</h2>
         <button class="close-btn" id="closeSheetBtn">✕</button>
       </div>
-      <p style="font-size:12px; color:var(--muted); margin:0 0 10px;">
-        야구 관련 물품만 등록할 수 있으며, <b>시세 조회 후 정가 이하</b>로만 판매 가능해요!
-      </p>
+      <div class="field">
+        <label>상품 상태 선택</label>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <button type="button" class="cat-btn active" id="condNewBtn" style="padding:10px; font-size:13px;">🆕 새상품 (정가 가능)</button>
+          <button type="button" class="cat-btn" id="condUsedBtn" style="padding:10px; font-size:13px;">♻️ 중고상품 (시세 없음)</button>
+        </div>
+      </div>
       <div class="field">
         <label>야구 물품 품목 (비야구 물품 등록 불가)</label>
         <select id="uKind">${kinds.map(k => `<option value="${k}">${k}</option>`).join('')}</select>
@@ -2132,9 +2139,18 @@
         <input id="uTitle" placeholder="예: 레플리카 유니폼 95사이즈">
       </div>
       <div class="field">
-        <label>판매 가격 (정가 이하만 입력 가능)</label>
+        <label id="uPriceLabel">판매 가격 (새상품은 정가까지 가능)</label>
         <input id="uPrice" type="number" placeholder="예: 65000">
         <div class="warn-box" id="scalpWarn"></div>
+      </div>
+      <div class="field">
+        <label>상품 설명</label>
+        <textarea id="uDesc" rows="3" placeholder="예: 미개봉 새상품 / 실착 1회, 하자 여부, 직거래 가능 시간 등"></textarea>
+      </div>
+      <div class="field">
+        <label>사진 첨부 (파일 선택)</label>
+        <input id="uPhoto" type="file" accept="image/*" style="padding:8px;">
+        <img id="uPhotoPreview" style="display:none; width:100%; max-height:160px; object-fit:cover; border-radius:10px; margin-top:8px;">
       </div>
       <div class="field">
         <label>내 동네</label>
@@ -2151,18 +2167,50 @@
           <span>📦 전국 택배 안전거래 (전국 노출 · 안전결제 5%)</span>
         </label>
       </div>
-      <button class="primary-btn" id="submitUsedBtn">정가 이하 확인 후 등록하기</button>
+      <button class="primary-btn" id="submitUsedBtn">등록하기</button>
     `);
+
+    document.getElementById('uPhoto').onchange = (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        photoData = reader.result;
+        const prev = document.getElementById('uPhotoPreview');
+        prev.src = photoData;
+        prev.style.display = 'block';
+      };
+      reader.readAsDataURL(file);
+    };
 
     function syncRetail() {
       const kind = document.getElementById('uKind').value;
       const info = RETAIL_DB[kind];
-      document.getElementById('retailInfo').innerHTML = `
-        🔍 <b>자동 시세 조회 결과</b><br>
-        공식 정가 상한선: <b>${info.price.toLocaleString()}원</b> · 최근 중고 평균 시세: ${info.avg.toLocaleString()}원
-      `;
+      const box = document.getElementById('retailInfo');
+      const lbl = document.getElementById('uPriceLabel');
+      if (cond === 'new') {
+        box.style.display = 'block';
+        box.innerHTML = `🏷️ <b>공식 정가 상한선: ${info.price.toLocaleString()}원</b> (새상품은 정가까지 그대로 판매 가능!)`;
+        lbl.textContent = '판매 가격 (정가까지 입력 가능)';
+      } else {
+        box.style.display = 'none';
+        lbl.textContent = '판매 가격 (정가 이하 입력)';
+      }
       checkPrice();
     }
+
+    document.getElementById('condNewBtn').onclick = () => {
+      cond = 'new';
+      document.getElementById('condNewBtn').classList.add('active');
+      document.getElementById('condUsedBtn').classList.remove('active');
+      syncRetail();
+    };
+    document.getElementById('condUsedBtn').onclick = () => {
+      cond = 'used';
+      document.getElementById('condUsedBtn').classList.add('active');
+      document.getElementById('condNewBtn').classList.remove('active');
+      syncRetail();
+    };
 
     function checkPrice() {
       const kind = document.getElementById('uKind').value;
@@ -2189,6 +2237,7 @@
       const retailPrice = RETAIL_DB[kind].price;
       const title = document.getElementById('uTitle').value.trim();
       const price = parseInt(document.getElementById('uPrice').value, 10);
+      const desc = document.getElementById('uDesc').value.trim() || (cond === 'new' ? '정가 이하/정가 판매 새상품입니다.' : '깨끗한 야구 중고거래 물품입니다.');
       const dong = document.getElementById('uDong').value;
       const localMeet = document.getElementById('uLocal').checked;
       const safeParcel = document.getElementById('uSafe').checked;
@@ -2196,8 +2245,9 @@
       if (price > retailPrice) { showToast('정가 초과 상품은 등록할 수 없어요!'); return; }
       if (!localMeet && !safeParcel) { showToast('직거래 또는 안전거래 중 하나는 선택해 주세요!'); return; }
       const newUsed = {
-        id: 'cu_' + Date.now(), dong, kind, retailPrice, title, price, localMeet, safeParcel,
-        seller: currentUser ? currentUser.name : '소율님', isMine: true, desc: `정가 ${retailPrice.toLocaleString()}원 이하 클린 야구 중고거래 물품입니다.`
+        id: 'cu_' + Date.now(), cond, dong, kind, retailPrice, title, price, localMeet, safeParcel,
+        photo: photoData,
+        seller: currentUser ? currentUser.name : '소율님', isMine: true, desc
       };
       customUsed.unshift(newUsed);
       localStorage.setItem('dugout_used_v2', JSON.stringify(customUsed));
