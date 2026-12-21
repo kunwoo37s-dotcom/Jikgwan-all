@@ -42,8 +42,13 @@
   .stadium-top {
     background: var(--turf);
     color: #fff;
-    padding: calc(18px + env(safe-area-inset-top)) 16px 16px;
-    border-bottom: 7px double var(--banner-line, var(--stitch));
+    padding: calc(20px + env(safe-area-inset-top)) 16px 20px;
+    border-bottom: none;
+    box-shadow:
+      inset 0 4px 0 var(--turf),
+      inset 0 7px 0 #ffffff,
+      inset 0 -4px 0 var(--turf),
+      inset 0 -7px 0 #ffffff;
   }
 
   .top-row {
