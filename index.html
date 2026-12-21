@@ -40,10 +40,27 @@
   }
 
   .stadium-top {
-    background: linear-gradient(180deg, var(--turf-deep) 0%, var(--turf) 100%);
+    background-color: var(--turf);
+    background-image:
+      repeating-linear-gradient(
+        -28deg,
+        rgba(255, 255, 255, 0.08) 0px,
+        rgba(255, 255, 255, 0.08) 2px,
+        transparent 2px,
+        transparent 6px
+      ),
+      repeating-linear-gradient(
+        34deg,
+        rgba(0, 0, 0, 0.08) 0px,
+        rgba(0, 0, 0, 0.08) 1.5px,
+        transparent 1.5px,
+        transparent 7px
+      ),
+      radial-gradient(ellipse at 25% 20%, rgba(255, 255, 255, 0.16), transparent 65%),
+      linear-gradient(180deg, var(--turf-deep) 0%, var(--turf) 100%);
     color: #fff;
     padding: calc(18px + env(safe-area-inset-top)) 16px 16px;
-    border-bottom: 3px dashed rgba(255, 255, 255, 0.25);
+    border-bottom: 3px dashed rgba(255, 255, 255, 0.45);
   }
 
   .top-row {
@@ -74,8 +91,8 @@
   }
 
   @font-face {
-    font-family: 'Dovemayo_gothic';
-    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2302@1.1/Dovemayo_gothic.woff2') format('woff2');
+    font-family: 'Dovemayo_wild';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2302@1.1/Dovemayo_wild.woff2') format('woff2');
     font-weight: normal;
     font-style: normal;
     font-display: swap;
@@ -83,11 +100,11 @@
 
   .brand h1 {
     margin: 0;
-    font-family: 'Dovemayo_gothic', 'Pretendard', sans-serif;
-    font-size: 25px;
+    font-family: 'Dovemayo_wild', 'Pretendard', sans-serif;
+    font-size: 27px;
     font-weight: 700;
-    letter-spacing: 0.2px;
-    line-height: 1.1;
+    letter-spacing: 0.3px;
+    line-height: 1.08;
   }
 
   .brand p {
