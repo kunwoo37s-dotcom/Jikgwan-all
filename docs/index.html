@@ -622,6 +622,26 @@
   }
   .drawer-item-title { font-size: 14px; font-weight: 800; }
   .drawer-item-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .fab-btn {
+    position: fixed;
+    right: 16px;
+    bottom: calc(82px + env(safe-area-inset-bottom));
+    z-index: 45;
+    display: none;
+    align-items: center;
+    gap: 6px;
+    padding: 12px 18px;
+    border-radius: 999px;
+    background: var(--turf);
+    color: #fff;
+    border: 2px solid var(--banner-line, #ffffff);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .fab-btn:active { transform: scale(0.96); }
 </style>
 </head>
 <body>
@@ -658,10 +678,11 @@
     </div>
     <div style="display:flex; gap:6px; align-items:center; flex-shrink:0;">
       <button class="seller-btn" id="openAuthBtn" style="padding:0 11px;">👤 로그인</button>
-      <button class="seller-btn" id="openActionBtn" style="display:none;">+ 올리기</button>
     </div>
   </div>
 </header>
+
+<button class="fab-btn" id="openActionBtn">+ 올리기</button>
 
 <main class="main-wrap">
   <div class="mode-tabs">
@@ -2324,19 +2345,19 @@
     const actionBtn = document.getElementById('openActionBtn');
     if (next === 'used') {
       actionBtn.style.display = 'inline-flex';
-      actionBtn.textContent = '+ 중고 등록';
+      actionBtn.textContent = '✏️ + 물품 올리기';
       actionBtn.onclick = () => openUsedPostSheet();
     } else if (next === 'ticket') {
       actionBtn.style.display = 'inline-flex';
-      actionBtn.textContent = '+ 양도 등록';
+      actionBtn.textContent = '🎫 + 양도 등록';
       actionBtn.onclick = () => openTicketPostSheet();
     } else if (next === 'stay') {
       actionBtn.style.display = 'inline-flex';
-      actionBtn.textContent = '+ 객실 등록(사장님)';
+      actionBtn.textContent = '🏨 + 객실 등록';
       actionBtn.onclick = openStayPostSheet;
     } else if (next === 'food') {
       actionBtn.style.display = 'inline-flex';
-      actionBtn.textContent = '+ 맛집 등록';
+      actionBtn.textContent = '🍜 + 맛집 추천';
       actionBtn.onclick = () => openCommPostSheet();
     } else {
       actionBtn.style.display = 'none';
