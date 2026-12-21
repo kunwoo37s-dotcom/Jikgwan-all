@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>직관의 모든것 사장님</title>
+<style>
+  :root {
+    --navy: #14284b;
+    --navy-deep: #0b1830;
+    --bg: #f6f7fb;
+    --surface: #ffffff;
+    --ink: #171d26;
+    --muted: #5c6678;
+    --line: #e2e6f0;
+    --accent: #c9332b;
+    --safe: #0e7a4d;
+    --gold: #d98a16;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --navy: #0e1e3a;
+      --navy-deep: #071124;
+      --bg: #10141c;
+      --surface: #181f2b;
+      --ink: #f1f4f9;
+      --muted: #9da8ba;
+      --line: #273142;
+      --accent: #e0524a;
+      --safe: #2ab679;
+      --gold: #f0a83a;
+    }
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--ink);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.45;
+  }
+  body { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
+
+  .top {
+    background: linear-gradient(180deg, var(--navy-deep) 0%, var(--navy) 100%);
+    color: #fff;
+    padding: calc(18px + env(safe-area-inset-top)) 16px 16px;
+  }
+  .top-row {
+    max-width: 920px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .brand h1 { margin: 0; font-size: 19px; font-weight: 800; }
+  .brand p { margin: 2px 0 0; font-size: 12px; opacity: 0.85; }
+  .add-btn {
+    min-height: 40px; padding: 0 13px; border-radius: 10px;
+    border: 1.5px solid rgba(255,255,255,0.4); background: rgba(255,255,255,0.14);
+    color: #fff; font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+
+  .wrap { max-width: 920px; margin: 0 auto; padding: 14px 16px; }
+  .partner-switch {
+    display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px;
+  }
+  .pill-tab {
+    flex: 0 0 auto; min-height: 42px; padding: 0 14px; border-radius: 12px;
+    border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+    font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+  .pill-tab.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+  .kpi-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px;
+  }
+  .kpi {
+    background: var(--surface); border: 1.5px solid var(--line); border-radius: 14px; padding: 12px;
+  }
+  .kpi-label { font-size: 11px; color: var(--muted); font-weight: 700; }
+  .kpi-val { font-size: 17px; font-weight: 800; margin-top: 4px; }
+
+  .sec-title { font-size: 15px; font-weight: 800; margin: 16px 0 10px; }
+
+  .card {
+    background: var(--surface); border: 1.5px solid var(--line); border-radius: 14px;
+    padding: 14px; margin-bottom: 10px;
+  }
+  .card-head {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px;
+  }
+  .badge {
+    font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 8px; color: #fff;
+  }
+  .btn-row { display: flex; gap: 8px; margin-top: 10px; }
+  .btn {
+    flex: 1; min-height: 40px; border-radius: 10px; border: 1.5px solid var(--line);
+    background: var(--surface); color: var(--ink); font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+  .btn.primary { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .btn.safe { background: var(--safe); color: #fff; border-color: var(--safe); }
+
+  .sheet-backdrop {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+    display: none; align-items: flex-end; justify-content: center; z-index: 50;
+  }
+  .sheet-backdrop.open { display: flex; }
+  .sheet {
+    width: 100%; max-width: 560px; max-height: 85vh; overflow-y: auto;
+    background: var(--surface); border-radius: 20px 20px 0 0;
+    padding: 18px 16px calc(24px + env(safe-area-inset-bottom));
+  }
+  .field { margin-bottom: 12px; }
+  .field label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
+  .field input, .field select, .field textarea {
+    width: 100%; min-height: 42px; padding: 9px 12px; border-radius: 10px;
+    border: 1.5px solid var(--line); background: var(--bg); color: var(--ink); font-size: 14px;
+  }
+
+  .toast {
+    position: fixed; bottom: 88px; left: 50%; transform: translateX(-50%);
+    background: #14284b; color: #fff; padding: 10px 16px; border-radius: 12px;
+    font-size: 13px; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 60;
+  }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-row">
+    <div class="brand">
+      <h1>🏪 직관의 모든것 · 사장님</h1>
+      <p>입점업체 · 소품샵 · 원정숙소 전용 파트너 앱</p>
+    </div>
+    <div style="display:flex; gap:6px; align-items:center; flex-shrink:0;">
+      <button class="add-btn" id="openMyPageBtn">👤 마이페이지</button>
+      <button class="add-btn" id="openNewBtn">+ 등록</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="partner-switch">
+    <button class="pill-tab active" data-role="custom">🎨 굿즈 제작업체</button>
+    <button class="pill-tab" data-role="props">🛒 소품 판매샵</button>
+    <button class="pill-tab" data-role="stay">🏨 원정 숙소 사장님</button>
+  </div>
+
+  <div class="kpi-grid" id="kpiGrid"></div>
+
+  <h2 class="sec-title" id="orderTitle">📦 실시간 접수 내역</h2>
+  <div id="orderList"></div>
+
+  <h2 class="sec-title" id="itemTitle">📋 등록된 내 상품 / 객실</h2>
+  <div id="itemList"></div>
+
+  <h2 class="sec-title">⭐ 고객 후기 · 리뷰 (<span id="reviewCount">0</span>)</h2>
+  <div id="reviewList"></div>
+</main>
+
+<div class="sheet-backdrop" id="sheetBackdrop">
+  <div class="sheet" id="sheetBody"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+  let role = 'custom';
+  let orders = JSON.parse(localStorage.getItem('dugout_biz_orders_v1') || 'null') || {
+    custom: [
+      { id: 'o1', title: '반사 슬로건 10장 (잠실 직관용)', buyer: '소율님', amount: 120000, status: '접수대기', note: '문구: 오늘도 승요!' },
+      { id: 'o2', title: '승리부적 아크릴 키링 5개', buyer: '이글스팬', amount: 45000, status: '제작중', note: '주황색 테두리 요청' }
+    ],
+    props: [
+      { id: 'o3', title: '굿즈존 벽걸이 행거 + 집게 세트', buyer: '잠실토박이', amount: 34000, status: '접수대기', note: '내일 발송 요청' }
+    ],
+    stay: [
+      { id: 'o4', title: '원정팬 특가 디럭스 (잠실 원정 1박)', buyer: '갈매기러버', amount: 75000, status: '예약대기', note: '오후 2시 짐 미리 보관 요청' },
+      { id: 'o5', title: '스탠다드 트윈 (주말 2연전)', buyer: '호랑이팬', amount: 156000, status: '예약확정', note: '늦은 체크인(23시)' }
+    ]
+  };
+
+  let items = JSON.parse(localStorage.getItem('dugout_biz_items_v1') || 'null') || {
+    custom: [
+      { id: 'i1', name: '당일 제작 반사 슬로건', price: 12000, info: '최소 1장부터 제작 가능 · 수수료 12%' }
+    ],
+    props: [
+      { id: 'i2', name: '야구 굿즈존 행거 + 타공판 세트', price: 29000, info: '유니폼·키링 동시 진열 · 수수료 12%' }
+    ],
+    stay: [
+      { id: 'i3', name: '잠실새내 도보 6분 원정팬 디럭스', price: 75000, info: '짐 보관 무료 · 플랫폼 수수료 8%' }
+    ]
+  };
+
+  let reviews = JSON.parse(localStorage.getItem('dugout_biz_reviews_v1') || 'null') || {
+    custom: [
+      { id: 'r1', author: '소율님', badge: '🍽️ 테이블석 42.5°C', rating: 5, text: '슬로건 색감 너무 선명하고 당일 제작이라 바로 직관 들고 갔어요! 재주문 각입니다.', reply: '감사합니다 소율님! 다음 직관도 승요 되세요 ⚾' },
+      { id: 'r2', author: '이글스팬', badge: '⚾ 내야석 28.0°C', rating: 5, text: '승리부적 키링 마감 깔끔해서 친구들 거까지 5개 맞췄어요.', reply: '' }
+    ],
+    props: [
+      { id: 'r3', author: '잠실토박이', badge: '💎 프리미엄석 64.0°C', rating: 5, text: '굿즈존 행거 튼튼하고 유니폼 5벌 걸어도 끄떡없어요!', reply: '' }
+    ],
+    stay: [
+      { id: 'r4', author: '갈매기러버', badge: '👑 스카이박스 85.2°C', rating: 5, text: '경기 전 짐 보관 무료라 너무 편했고, 야식 테이블이 넓어서 최고였어요.', reply: '원정길 편히 쉬셨다니 다행이에요! 또 방문해 주세요 🏨' }
+    ]
+  };
+
+  function openMyPage() {
+    const curOrders = orders[role];
+    const doneCnt = curOrders.filter(o => !o.status.includes('대기')).length;
+    const curRevs = reviews[role];
+    const avgStar = curRevs.length ? (curRevs.reduce((s, r) => s + r.rating, 0) / curRevs.length).toFixed(1) : '5.0';
+    const roleName = role === 'custom' ? '잠실굿즈공방 (제작업체)' : (role === 'props' ? '더그아웃소품샵' : '잠실새내 원정스테이');
+    const sb = document.getElementById('sheetBody');
+    sb.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h2 style="margin:0; font-size:17px;">👤 사장님 마이페이지</h2>
+        <button class="btn" style="flex:0; min-width:36px;" onclick="document.getElementById('sheetBackdrop').classList.remove('open')">✕</button>
+      </div>
+      <div class="card" style="margin-bottom:12px;">
+        <div style="font-size:16px; font-weight:800;">${roleName}</div>
+        <div style="font-size:12px; color:var(--muted); margin-top:4px;">사업자번호 123-45-67890 · ⭐ 평균 별점 ${avgStar} (${curRevs.length}개 후기)</div>
+      </div>
+      <div class="kpi-grid" style="grid-template-columns:1fr 1fr; margin-bottom:12px;">
+        <div class="kpi"><div class="kpi-label">이번 달 총 주문/예약</div><div class="kpi-val">${curOrders.length}건</div></div>
+        <div class="kpi"><div class="kpi-label">완료 · 확정 건수</div><div class="kpi-val" style="color:var(--safe);">${doneCnt}건</div></div>
+        <div class="kpi"><div class="kpi-label">고객 후기 수</div><div class="kpi-val">${curRevs.length}개</div></div>
+        <div class="kpi"><div class="kpi-label">단골 재방문율</div><div class="kpi-val" style="color:var(--navy);">68%</div></div>
+      </div>
+      <div class="card" style="background:var(--bg);">
+        <div style="font-size:12px; font-weight:700; color:var(--muted);">💳 정산 계좌</div>
+        <div style="font-size:14px; font-weight:700; margin-top:4px;">국민은행 1234-**-****** (매주 수요일 정산)</div>
+      </div>
+    `;
+    document.getElementById('sheetBackdrop').classList.add('open');
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2200);
+  }
+
+  function render() {
+    const feeRate = role === 'stay' ? 0.08 : 0.12;
+    const totalSales = orders[role].reduce((s, o) => s + o.amount, 0);
+    const fee = Math.round(totalSales * feeRate);
+    const payout = totalSales - fee;
+
+    document.getElementById('kpiGrid').innerHTML = `
+      <div class="kpi"><div class="kpi-label">이번 달 매출</div><div class="kpi-val">${totalSales.toLocaleString()}원</div></div>
+      <div class="kpi"><div class="kpi-label">수수료 (${Math.round(feeRate*100)}%)</div><div class="kpi-val" style="color:var(--accent);">-${fee.toLocaleString()}원</div></div>
+      <div class="kpi"><div class="kpi-label">정산 예정액</div><div class="kpi-val" style="color:var(--safe);">${payout.toLocaleString()}원</div></div>
+    `;
+
+    document.getElementById('orderTitle').textContent = role === 'stay' ? '🏨 실시간 원정객실 예약' : '📦 실시간 굿즈 주문';
+    document.getElementById('itemTitle').textContent = role === 'stay' ? '🛏️ 등록된 내 원정객실' : '📋 등록된 내 상품';
+
+    document.getElementById('orderList').innerHTML = orders[role].map(o => `
+      <div class="card">
+        <div class="card-head">
+          <span class="badge" style="background:${o.status.includes('대기') ? 'var(--gold)' : 'var(--safe)'}">${o.status}</span>
+          <strong style="font-size:15px;">${o.amount.toLocaleString()}원</strong>
+        </div>
+        <div style="font-size:15px; font-weight:800;">${o.title}</div>
+        <div style="font-size:12px; color:var(--muted); margin-top:4px;">주문자 ${o.buyer} · 요청: ${o.note}</div>
+        <div class="btn-row">
+          <button class="btn primary" onclick="advanceOrder('${o.id}')">
+            ${role === 'stay' ? '✅ 예약 확정 / 체크인 처리' : '🚚 제작완료 · 송장 등록'}
+          </button>
+        </div>
+      </div>
+    `).join('');
+
+    document.getElementById('itemList').innerHTML = items[role].map(it => `
+      <div class="card">
+        <div class="card-head">
+          <strong style="font-size:15px;">${it.name}</strong>
+          <strong style="color:var(--navy);">${it.price.toLocaleString()}원</strong>
+        </div>
+        <div style="font-size:12px; color:var(--muted);">${it.info}</div>
+      </div>
+    `).join('');
+
+    const curRevs = reviews[role];
+    document.getElementById('reviewCount').textContent = curRevs.length;
+    document.getElementById('reviewList').innerHTML = curRevs.map(r => `
+      <div class="card">
+        <div class="card-head">
+          <strong style="font-size:13px;">${r.author} <span style="color:var(--muted); font-weight:600;">(${r.badge})</span></strong>
+          <span style="color:#d98a16; font-weight:800;">${'★'.repeat(r.rating)}</span>
+        </div>
+        <div style="font-size:13px; margin:4px 0 8px;">${r.text}</div>
+        ${r.reply ? `
+          <div style="background:var(--bg); border-radius:10px; padding:8px 10px; font-size:12px; color:var(--navy);">
+            <b>🏪 사장님 답글:</b> ${r.reply}
+          </div>
+        ` : `
+          <button class="btn" onclick="openReplySheet('${r.id}')" style="min-height:36px; font-size:12px;">💬 사장님 답글 달기</button>
+        `}
+      </div>
+    `).join('');
+  }
+
+  window.openReplySheet = (rid) => {
+    const r = reviews[role].find(x => x.id === rid);
+    if (!r) return;
+    const sb = document.getElementById('sheetBody');
+    sb.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h2 style="margin:0; font-size:17px;">💬 고객 후기에 답글 달기</h2>
+        <button class="btn" style="flex:0; min-width:36px;" onclick="document.getElementById('sheetBackdrop').classList.remove('open')">✕</button>
+      </div>
+      <div class="card" style="background:var(--bg); margin-bottom:12px;">
+        <div style="font-size:12px; font-weight:700;">${r.author} (${r.badge})</div>
+        <div style="font-size:13px; margin-top:4px;">${r.text}</div>
+      </div>
+      <div class="field"><label>사장님 답글</label><textarea id="repTxt" rows="3" placeholder="감사 인사를 남겨보세요!"></textarea></div>
+      <button class="btn primary" id="saveRepBtn" style="width:100%;">답글 등록하기</button>
+    `;
+    document.getElementById('sheetBackdrop').classList.add('open');
+    document.getElementById('saveRepBtn').onclick = () => {
+      const txt = document.getElementById('repTxt').value.trim();
+      if (!txt) { showToast('답글을 입력해 주세요!'); return; }
+      r.reply = txt;
+      localStorage.setItem('dugout_biz_reviews_v1', JSON.stringify(reviews));
+      document.getElementById('sheetBackdrop').classList.remove('open');
+      render();
+      showToast('답글이 등록됐어요!');
+    };
+  };
+
+  window.advanceOrder = (id) => {
+    const o = orders[role].find(x => x.id === id);
+    if (!o) return;
+    o.status = role === 'stay' ? '예약확정' : '발송완료';
+    localStorage.setItem('dugout_biz_orders_v1', JSON.stringify(orders));
+    render();
+    showToast(`'${o.title}' 상태가 '${o.status}'로 바뀌었어요!`);
+  };
+
+  document.getElementById('openMyPageBtn').onclick = openMyPage;
+  document.getElementById('openNewBtn').onclick = () => {
+    const sb = document.getElementById('sheetBody');
+    sb.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h2 style="margin:0; font-size:17px;">${role === 'stay' ? '🏨 새 원정객실 등록' : '📦 새 굿즈 상품 등록'}</h2>
+        <button class="btn" style="flex:0; min-width:36px;" onclick="document.getElementById('sheetBackdrop').classList.remove('open')">✕</button>
+      </div>
+      <div class="field"><label>${role === 'stay' ? '객실명 (예: 잠실 도보 5분 특가룸)' : '상품명'}</label><input id="nName"></div>
+      <div class="field"><label>가격 (원)</label><input id="nPrice" type="number" placeholder="50000"></div>
+      <div class="field"><label>안내 / 혜택</label><input id="nInfo" placeholder="예: 짐 보관 무료, 당일 제작"></div>
+      <button class="btn primary" id="saveItemBtn" style="width:100%;">등록 완료하기</button>
+    `;
+    document.getElementById('sheetBackdrop').classList.add('open');
+    document.getElementById('saveItemBtn').onclick = () => {
+      const name = document.getElementById('nName').value.trim();
+      const price = parseInt(document.getElementById('nPrice').value, 10) || 50000;
+      const info = document.getElementById('nInfo').value.trim() || '직관의 모든것 파트너 상품';
+      if (!name) { showToast('이름을 입력해 주세요!'); return; }
+      items[role].unshift({ id: 'i_' + Date.now(), name, price, info });
+      localStorage.setItem('dugout_biz_items_v1', JSON.stringify(items));
+      document.getElementById('sheetBackdrop').classList.remove('open');
+      render();
+      showToast('새로 등록됐어요! 개인용 앱에도 노출됩니다.');
+    };
+  };
+
+  document.querySelectorAll('.pill-tab').forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll('.pill-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      role = btn.dataset.role;
+      render();
+    };
+  });
+
+  document.getElementById('sheetBackdrop').onclick = (e) => {
+    if (e.target.id === 'sheetBackdrop') e.target.classList.remove('open');
+  };
+
+  render();
+</script>
+</body>
+</html>
