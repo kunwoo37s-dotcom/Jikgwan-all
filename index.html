@@ -771,6 +771,9 @@
     '테이블석 (1인 기준)': { weekday: 48000, weekend: 55000 }
   };
 
+  // 실제 정식 오픈 시 false로 바꾸면 예시 데이터는 모두 숨겨지고 실제 DB 글만 표시됩니다.
+  const SHOW_SAMPLE_DATA = true;
+
   const ITEMS = [
     { id: 'c1', section: 'custom', cat: '슬로건', seller: '홈런공방', title: '반사 홀로그램 슬로건 (1장부터 주문제작)', price: 14000, sub: '최소 1장 · 당일시안', desc: '원하는 문구·컬러·폰트로 1장부터 제작 가능! 야간 직관 때 플래시 받으면 반짝이는 원단.' },
     { id: 'c2', section: 'custom', cat: '부채', seller: '홈런공방', title: '투명 아크릴 직관 부채 (도안 제작)', price: 9000, sub: '소량 제작 가능', desc: '직접 그린 그림이나 문구 파일만 올리면 튼튼한 투명 부채로 제작해 드려요.' },
@@ -933,9 +936,10 @@
     return detail.replace(/\s*\d+(?:[~,-]\d+)*번/g, '').trim();
   }
 
-  function getSellers() { return [...DEFAULT_SELLERS, ...customSellers]; }
-  function getUsed() { return [...customUsed, ...DEFAULT_USED]; }
-  function getTickets() { return [...customTickets, ...DEFAULT_TICKETS]; }
+  function getSellers() { return [...(SHOW_SAMPLE_DATA ? DEFAULT_SELLERS : []), ...customSellers]; }
+  function getUsed() { return [...customUsed, ...(SHOW_SAMPLE_DATA ? DEFAULT_USED.map(x => ({ ...x, isSample: true })) : [])]; }
+  function getTickets() { return [...customTickets, ...(SHOW_SAMPLE_DATA ? DEFAULT_TICKETS.map(x => ({ ...x, isSample: true })) : [])]; }
+  const sampleTag = (obj) => obj && obj.isSample ? `<span style="display:inline-block; background:#fff3e0; color:#b45309; border:1px solid #f59e0b; font-size:10px; font-weight:800; padding:1px 5px; border-radius:5px; margin-right:4px; vertical-align:middle;">예시</span>` : '';
 
   function showToast(msg) {
     const t = document.getElementById('toast');
@@ -1077,7 +1081,7 @@
               ${itemSVG('TICKET', order ? '#556159' : '#0e7a4d')}
             </div>
             <div class="card-body">
-              <div class="maker-line">${t.date} · ${t.seller}</div>
+              <div class="maker-line">${sampleTag(t)}${t.date} · ${t.seller}</div>
               <h3 class="item-title">${t.seat} (${maskSeatNum(t.seatDetail)})</h3>
               <div class="retail-line">${retailBadge} (정가 ${t.retailEach.toLocaleString()}원)</div>
               <div class="price-row">
@@ -1134,7 +1138,7 @@
               ${itemSVG(u.title, u.safeParcel ? '#0e7a4d' : '#d98a16')}
             </div>
             <div class="card-body">
-              <div class="maker-line">📍 ${u.dong} · ${u.seller}</div>
+              <div class="maker-line">${sampleTag(u)}📍 ${u.dong} · ${u.seller}</div>
               <h3 class="item-title">${u.title}</h3>
               <div class="retail-line">${retailBadge} (정가 ${u.retailPrice.toLocaleString()}원)</div>
               <div class="price-row">
@@ -1155,7 +1159,7 @@
       return;
     }
 
-    const list = ITEMS.filter(g =>
+    const list = (SHOW_SAMPLE_DATA ? ITEMS.map(x => ({ ...x, isSample: true })) : []).filter(g =>
       g.section === mode && (selectedCat === '전체' || g.cat === selectedCat)
     );
     el.innerHTML = list.map(g => {
@@ -1169,7 +1173,7 @@
             ${itemSVG(g.cat, isCustom ? '#c9332b' : '#1c3d6e')}
           </div>
           <div class="card-body">
-            <div class="maker-line">${g.seller} · ${g.cat}</div>
+            <div class="maker-line">${sampleTag(g)}${g.seller} · ${g.cat}</div>
             <h3 class="item-title">${g.title}</h3>
             <div class="price-row">
               <span class="price">${g.price.toLocaleString()}원</span>
@@ -1786,7 +1790,7 @@
     });
 
     const targetKind = isStay ? 'stay' : 'food';
-    const all = [...customComm, ...SEED_COMM].filter(c =>
+    const all = [...customComm, ...(SHOW_SAMPLE_DATA ? SEED_COMM.map(x => ({ ...x, isSample: true })) : [])].filter(c =>
       c.kind === targetKind && (commStadium === '전체 구장' || c.stadium === commStadium)
     );
     document.getElementById('commList').innerHTML = all.map(c => `
@@ -1794,6 +1798,7 @@
         <div class="maker-head">
           <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
             <span class="type-pill" style="background:${isStay ? 'var(--navy)' : 'var(--stitch)'}">${c.badge}</span>
+            ${sampleTag(c)}
             <h3 class="maker-name">${c.title}</h3>
           </div>
           <span class="plan-pill">${c.price}</span>
