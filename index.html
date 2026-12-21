@@ -1,0 +1,2243 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>직관의 모든것</title>
+<style>
+  /*
+    Ballpark turf & merch booth: deep stadium green (#0f3523) top bar, warm chalk-paper (#fbf9f4) cards with baseball-stitch red (#c9332b) accents.
+    5 tabs: 제작업체 (custom), 소품판매 (props), 중고거래 (baseball-only used, local meetup + nationwide safe parcel trade, retail cap), 티켓양도 (anti-scalping retail-or-below ticket transfer + safe escrow), 입점 (sellers).
+  */
+  :root {
+    --turf: #0f3523;
+    --turf-deep: #092216;
+    --chalk: #ffffff;
+    --surface: #ffffff;
+    --ink: #171d19;
+    --muted: #556159;
+    --line: #e2dfd5;
+    --stitch: #c9332b;
+    --navy: #1c3d6e;
+    --safe: #0e7a4d;
+    --gold: #d98a16;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --turf: #091f14;
+      --turf-deep: #05130c;
+      --chalk: #121814;
+      --surface: #1a221d;
+      --ink: #f1f3ef;
+      --muted: #a5b0a8;
+      --line: #2a362e;
+      --stitch: #e0524a;
+      --navy: #5889d6;
+      --safe: #2ab679;
+      --gold: #f0a83a;
+    }
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--chalk);
+    color: var(--ink);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.45;
+    overflow-x: hidden;
+  }
+
+  body {
+    padding-bottom: calc(88px + env(safe-area-inset-bottom));
+  }
+
+  .stadium-top {
+    background: linear-gradient(180deg, var(--turf-deep) 0%, var(--turf) 100%);
+    color: #fff;
+    padding: calc(18px + env(safe-area-inset-top)) 16px 16px;
+    border-bottom: 3px dashed rgba(255, 255, 255, 0.25);
+  }
+
+  .top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .brand-badge {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    background: #fff9f2;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+  }
+
+  .brand h1 {
+    margin: 0;
+    font-family: 'Do Hyeon', 'Pretendard', sans-serif;
+    font-size: 24px;
+    font-weight: 400;
+    letter-spacing: -0.3px;
+    line-height: 1.1;
+  }
+
+  .brand p {
+    margin: 2px 0 0;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.8);
+  }
+
+  .seller-btn {
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(255, 255, 255, 0.55);
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .seller-btn:active { transform: scale(0.97); }
+
+  .main-wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 14px 16px 0;
+    min-width: 0;
+  }
+
+  .mode-tabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+    scrollbar-width: none;
+  }
+  .mode-tabs::-webkit-scrollbar { display: none; }
+
+  .mode-tab {
+    min-height: 44px;
+    padding: 0 13px;
+    border-radius: 12px;
+    border: 1.5px solid var(--line);
+    background: var(--surface);
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .mode-tab.active {
+    background: var(--turf);
+    color: #fff;
+    border-color: var(--turf);
+  }
+
+  .section-banner {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .section-banner strong {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 2px;
+  }
+
+  .section-banner span {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .dong-select {
+    min-height: 40px;
+    padding: 6px 10px;
+    border-radius: 10px;
+    border: 1.5px solid var(--turf);
+    background: var(--chalk);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .cat-row {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+    scrollbar-width: none;
+  }
+  .cat-row::-webkit-scrollbar { display: none; }
+
+  .cat-btn {
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .cat-btn.active {
+    border-color: var(--stitch);
+    color: var(--stitch);
+    background: rgba(201, 51, 43, 0.08);
+    font-weight: 800;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 4px;
+  }
+
+  @media (min-width: 680px) {
+    .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    transition: transform 0.12s ease;
+  }
+  .card:active { transform: scale(0.985); }
+
+  .thumb {
+    position: relative;
+    height: 124px;
+    display: grid;
+    place-items: center;
+    background: #f3efe6;
+    border-bottom: 1px solid var(--line);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .thumb { background: #222c26; }
+  }
+
+  .kind-tag {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 800;
+    color: #fff;
+  }
+
+  .wish-btn {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 44px;
+    height: 44px;
+    border: none;
+    background: transparent;
+    font-size: 18px;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+  }
+
+  .card-body {
+    padding: 11px 12px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+  }
+
+  .maker-line {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .item-title {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+
+  .retail-line {
+    font-size: 11px;
+    color: var(--safe);
+    font-weight: 700;
+  }
+
+  .price-row {
+    margin-top: auto;
+    padding-top: 6px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px;
+  }
+
+  .price {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+
+  .badge-sub {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--stitch);
+  }
+
+  .badge-safe {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--safe);
+  }
+
+  /* Makers directory */
+  .maker-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  @media (min-width: 680px) {
+    .maker-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  .maker-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .maker-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .maker-name {
+    font-family: 'Do Hyeon', 'Pretendard', sans-serif;
+    font-size: 18px;
+    margin: 0;
+  }
+
+  .type-pill {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 4px 9px;
+    border-radius: 999px;
+    color: #fff;
+  }
+
+  .plan-pill {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: rgba(15, 53, 35, 0.1);
+    color: var(--turf);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .plan-pill { background: rgba(100, 210, 150, 0.15); color: #8ae2b0; }
+  }
+
+  .maker-desc {
+    margin: 0;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .maker-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tag-pill {
+    font-size: 12px;
+    padding: 3px 8px;
+    border-radius: 8px;
+    background: var(--chalk);
+    border: 1px solid var(--line);
+    color: var(--ink);
+  }
+
+  /* Modal / Sheet */
+  .sheet-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.52);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 50;
+  }
+  .sheet-backdrop.open { display: flex; }
+
+  .sheet {
+    width: 100%;
+    max-width: 540px;
+    max-height: 88vh;
+    overflow-y: auto;
+    background: var(--surface);
+    border-radius: 22px 22px 0 0;
+    padding: 18px 18px calc(24px + env(safe-area-inset-bottom));
+    color: var(--ink);
+  }
+
+  @media (min-width: 600px) {
+    .sheet-backdrop { align-items: center; }
+    .sheet { border-radius: 20px; }
+  }
+
+  .sheet-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+
+  .sheet-title {
+    margin: 0;
+    font-family: 'Do Hyeon', 'Pretendard', sans-serif;
+    font-size: 20px;
+  }
+
+  .close-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: var(--chalk);
+    color: var(--ink);
+    font-size: 18px;
+    cursor: pointer;
+  }
+
+  .field { margin-bottom: 12px; }
+
+  .field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 5px;
+  }
+
+  .field input, .field select, .field textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: var(--chalk);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 14px;
+  }
+
+  .lookup-box {
+    background: rgba(14, 122, 77, 0.08);
+    border: 1.5px solid var(--safe);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 13px;
+    margin-bottom: 12px;
+  }
+
+  .warn-box {
+    background: rgba(201, 51, 43, 0.1);
+    border: 1.5px solid var(--stitch);
+    color: var(--stitch);
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-top: 6px;
+    display: none;
+  }
+
+  .check-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: var(--chalk);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .check-row input { width: 18px; height: 18px; min-height: 18px; margin: 0; }
+
+  .primary-btn {
+    width: 100%;
+    min-height: 48px;
+    border-radius: 12px;
+    border: none;
+    background: var(--stitch);
+    color: #fff;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .primary-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .primary-btn:active:not(:disabled) { transform: scale(0.99); }
+
+  .detail-box {
+    background: var(--chalk);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 14px;
+  }
+
+  .bottom-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    z-index: 20;
+  }
+
+  .bottom-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .summary-text {
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .summary-text strong { color: var(--ink); }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(78px + env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    background: #171d19;
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+    z-index: 60;
+    white-space: nowrap;
+  }
+  .toast.show { opacity: 1; }
+
+  .menu-btn {
+    width: 40px; height: 40px; border-radius: 10px;
+    border: 1.5px solid rgba(255,255,255,0.35);
+    background: rgba(255,255,255,0.14); color: #fff;
+    font-size: 20px; font-weight: 700; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .drawer-backdrop {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.48);
+    opacity: 0; pointer-events: none; transition: opacity 0.22s; z-index: 70;
+  }
+  .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+  .drawer {
+    position: fixed; top: 0; left: 0; bottom: 0; width: 290px; max-width: 82vw;
+    background: var(--surface); color: var(--ink);
+    padding: calc(18px + env(safe-area-inset-top)) 14px calc(24px + env(safe-area-inset-bottom));
+    transform: translateX(-100%); transition: transform 0.24s ease;
+    overflow-y: auto; display: flex; flex-direction: column; gap: 10px;
+    box-shadow: 4px 0 24px rgba(0,0,0,0.22);
+  }
+  .drawer-backdrop.open .drawer { transform: translateX(0); }
+  .drawer-item {
+    width: 100%; text-align: left; padding: 11px 12px; border-radius: 12px;
+    border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+    cursor: pointer; display: flex; align-items: center; gap: 10px;
+  }
+  .drawer-item.active {
+    border-color: var(--turf); background: rgba(15, 53, 35, 0.08);
+  }
+  .drawer-item-title { font-size: 14px; font-weight: 800; }
+  .drawer-item-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+</style>
+</head>
+<body>
+
+<header class="stadium-top">
+  <div class="top-row">
+    <div class="brand">
+      <button class="menu-btn" id="openDrawerBtn" aria-label="전체 메뉴 열기">☰</button>
+      <div class="brand-badge" aria-hidden="true">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+          <circle cx="16" cy="17" r="11" fill="#ffffff" stroke="#171d19" stroke-width="1.8"/>
+          <path d="M8.5 10.5C11 13.5 11 20.5 8.5 23.5" stroke="#c9332b" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M23.5 10.5C21 13.5 21 20.5 23.5 23.5" stroke="#c9332b" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="13" cy="16.5" r="1.3" fill="#171d19"/>
+          <circle cx="19" cy="16.5" r="1.3" fill="#171d19"/>
+          <circle cx="11.2" cy="18.5" r="1.4" fill="#f7a8a4"/>
+          <circle cx="20.8" cy="18.5" r="1.4" fill="#f7a8a4"/>
+          <path d="M14.2 19.2C15 20.3 17 20.3 17.8 19.2" stroke="#171d19" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M11 7.5C12.5 5 19.5 5 21 7.5H23.5C24 7.5 24 8.8 23 8.8H11C10.5 8.8 10.5 7.5 11 7.5Z" fill="#c9332b"/>
+        </svg>
+      </div>
+      <div>
+        <h1>직관의 모든것</h1>
+        <p>제작 · 소품 · 정가이하 중고 &amp; 무암표 티켓양도</p>
+      </div>
+    </div>
+    <div style="display:flex; gap:6px; align-items:center; flex-shrink:0;">
+      <button class="seller-btn" id="openAuthBtn" style="padding:0 11px;">👤 로그인</button>
+      <button class="seller-btn" id="openActionBtn" style="display:none;">+ 올리기</button>
+    </div>
+  </div>
+</header>
+
+<main class="main-wrap">
+  <div class="mode-tabs">
+    <button class="mode-tab active" id="tabCustom">🎨 제작업체</button>
+    <button class="mode-tab" id="tabProps">🛒 소품판매</button>
+    <button class="mode-tab" id="tabUsed">♻️ 중고거래</button>
+    <button class="mode-tab" id="tabTicket">🎫 티켓양도</button>
+    <button class="mode-tab" id="tabStay">🏨 원정객실</button>
+    <button class="mode-tab" id="tabFood">🍜 구장맛집</button>
+  </div>
+
+  <div id="itemsView">
+    <div class="section-banner" id="sectionBanner"></div>
+    <div class="cat-row" id="catRow"></div>
+    <div class="grid" id="itemsGrid"></div>
+  </div>
+
+  <div id="commView" style="display:none;">
+    <div class="section-banner" id="commBanner"></div>
+    <div class="cat-row" id="commFilterRow"></div>
+    <div class="maker-list" id="commList"></div>
+  </div>
+
+  <div id="sellersView" style="display:none;">
+    <div class="cat-row" id="sellerFilterRow"></div>
+    <div class="maker-list" id="sellerList"></div>
+  </div>
+</main>
+
+<div class="bottom-bar">
+  <div class="bottom-inner">
+    <div class="summary-text" id="bottomSummary">
+      찜 <strong id="wishCount">0</strong>개 · 예상 수수료 <strong id="feePreview">0원</strong>
+    </div>
+    <a href="prompt:직관의 모든것 마켓 확인했어요! 다음 단계로 넘어가 볼까요?" style="min-height:44px; padding:0 14px; border-radius:10px; background:var(--turf); color:#fff; font-size:13px; font-weight:700; text-decoration:none; display:inline-flex; align-items:center;">의견 보내기</a>
+  </div>
+</div>
+
+<div class="drawer-backdrop" id="drawerBackdrop">
+  <aside class="drawer" id="drawerPanel"></aside>
+</div>
+
+<div class="sheet-backdrop" id="sheetBackdrop">
+  <div class="sheet" id="sheetContent"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  const CUSTOM_CATS = ['전체', '슬로건', '승리부적', '부채', '커스텀 키링'];
+  const PROPS_CATS = ['전체', '굿즈존 행거', '진열·타공판', '키링·스트랩', '포카·응원봉 소품'];
+  const USED_FILTERS = ['전체 (내동네+전국안전)', '📍 우리동네 직거래', '📦 전국 택배 안전거래'];
+  const TICKET_FILTERS = ['전체 경기', '평일 경기', '주말 경기'];
+  const DONGS = ['청주 상당구', '서울 송파구', '부산 동래구', '대구 수성구', '대전 중구', '광주 북구'];
+
+  const TEAM_THEMES = {
+    '기본 (야구장 잔디)': { turf: '#0f3523', deep: '#092216', accent: '#c9332b' },
+    'LG 트윈스': { turf: '#a50034', deep: '#1d1d1b', accent: '#a50034' },
+    '삼성 라이온즈': { turf: '#074ca1', deep: '#042f66', accent: '#074ca1' },
+    '두산 베어스': { turf: '#131230', deep: '#0a091b', accent: '#ed1c24' },
+    'KIA 타이거즈': { turf: '#ea0029', deep: '#161616', accent: '#ea0029' },
+    'SSG 랜더스': { turf: '#ce0e2d', deep: '#7a081b', accent: '#ce0e2d' },
+    '롯데 자이언츠': { turf: '#041e42', deep: '#021126', accent: '#d00f31' },
+    '한화 이글스': { turf: '#fc4e00', deep: '#1a1a1a', accent: '#fc4e00' },
+    'NC 다이노스': { turf: '#315288', deep: '#182b4b', accent: '#c7a052' },
+    'KT 위즈': { turf: '#1a1a1a', deep: '#000000', accent: '#eb1c24' },
+    '키움 히어로즈': { turf: '#570514', deep: '#33020b', accent: '#b81d38' }
+  };
+
+  const COMM_STADIUMS = [
+    '전체 구장',
+    '잠실야구장 (LG·두산)',
+    '고척스카이돔 (키움)',
+    '인천SSG랜더스필드 (SSG)',
+    '수원KT위즈파크 (KT)',
+    '대전한화생명볼파크 (한화)',
+    '대구삼성라이온즈파크 (삼성)',
+    '광주챔피언스필드 (KIA)',
+    '사직야구장 (롯데)',
+    '창원NC파크 (NC)'
+  ];
+  const SEED_COMM = [
+    { id: 'cm1', kind: 'stay', stadium: '잠실야구장 (LG·두산)', title: '잠실새내역 도보 6분 · 원정팬 깔끔 모텔', price: '1박 75,000원~', distance: '구장 도보 12분', author: '원정요정', temp: '41.2°C', desc: '경기 끝나고 치킨 포장해 와서 먹기 딱 좋은 테이블 있어요. 짐 보관 무료!', badge: '🏨 원정 숙소' },
+    { id: 'cm2', kind: 'food', stadium: '잠실야구장 (LG·두산)', title: '신천 30년 전통 김치찌개 & 제육', price: '1인 10,000원', distance: '구장 도보 10분', author: '잠실토박이', temp: '44.8°C', desc: '직관 전에 든든하게 먹고 들어가기 좋아요. 유니폼 입으면 음료수 서비스 주실 때도 있어요.', badge: '🍜 구장 맛집' },
+    { id: 'cm3', kind: 'stay', stadium: '고척스카이돔 (키움)', title: '구일역·개봉역 도보 5분 비즈니스 호텔', price: '1박 65,000원~', distance: '구장 도보 8분', author: '돔직관러', temp: '39.1°C', desc: '돔구장이라 비 와도 직관하고 걸어서 쏙 들어가기 최고예요.', badge: '🏨 원정 숙소' },
+    { id: 'cm4', kind: 'food', stadium: '인천SSG랜더스필드 (SSG)', title: '문학경기장 앞 20년 떡볶이·순대', price: '8,000원~', distance: '구장 도보 5분', author: '랜더스팬', temp: '40.5°C', desc: '인천 원정 오면 무조건 포장해서 들어가는 근본 분식집!', badge: '🍜 구장 맛집' },
+    { id: 'cm5', kind: 'stay', stadium: '수원KT위즈파크 (KT)', title: '인계동 수원시청역 원정팬 특가 모텔', price: '1박 60,000원~', distance: '구장 택시 10분', author: '마법사팬', temp: '38.7°C', desc: '통닭거리 들렀다 체크인하기 딱 좋은 위치예요.', badge: '🏨 원정 숙소' },
+    { id: 'cm6', kind: 'stay', stadium: '대전한화생명볼파크 (한화)', title: '대흥동 감성 부티크 호텔 (원정 특가)', price: '1박 68,000원~', distance: '구장 버스 10분', author: '이글스팬', temp: '39.5°C', desc: '성심당 본점까지 걸어서 5분이라 다음날 빵 사서 귀가하기 완벽해요!', badge: '🏨 원정 숙소' },
+    { id: 'cm7', kind: 'stay', stadium: '대구삼성라이온즈파크 (삼성)', title: '수성구 대공원역 인근 비즈니스 모텔', price: '1박 62,000원~', distance: '지하철 2정거장', author: '사자왕', temp: '38.4°C', desc: '주말 원정 시 라팍 근처 방 꽉 차면 여기 잡으세요. 조식 토스트 제공!', badge: '🏨 원정 숙소' },
+    { id: 'cm8', kind: 'food', stadium: '광주챔피언스필드 (KIA)', title: '임동 국밥 & 육전 한상', price: '11,000원~', distance: '구장 도보 6분', author: '호랑이팬', temp: '43.0°C', desc: '경기 전 뜨끈한 국밥 한 그릇 먹으면 9회까지 목소리 안 쉬어요!', badge: '🍜 구장 맛집' },
+    { id: 'cm9', kind: 'food', stadium: '사직야구장 (롯데)', title: '사직동 주문진 막국수 & 수육', price: '10,000원~', distance: '구장 도보 7분', author: '갈매기러버', temp: '46.1°C', desc: '여름 직관 전 시원한 막국수 필수 코스! 웨이팅 있어도 회전 빨라요.', badge: '🍜 구장 맛집' },
+    { id: 'cm10', kind: 'stay', stadium: '창원NC파크 (NC)', title: '마산합포구 신세계 앞 깔끔 모텔', price: '1박 58,000원~', distance: '구장 도보 12분', author: '공룡군단', temp: '39.9°C', desc: '어시장 회센터랑 가까워서 직관 뒤풀이 동선이 완벽해요!', badge: '🏨 원정 숙소' }
+  ];
+
+  const RETAIL_DB = {
+    '어센틱 유니폼': { price: 139000, avg: 105000 },
+    '레플리카 유니폼': { price: 89000, avg: 65000 },
+    '공식 응원봉': { price: 45000, avg: 34000 },
+    '싸인볼 / 기념구': { price: 35000, avg: 28000 },
+    '슬로건 / 응원타월': { price: 15000, avg: 11000 },
+    '승리부적 / 포카': { price: 10000, avg: 7000 },
+    '굿즈존 행거 / 진열대': { price: 32000, avg: 24000 }
+  };
+
+  // 좌석 등급별 공식 정가 (암표 차단용)
+  const TICKET_RETAIL_DB = {
+    '외야 자유석 / 일반석': { weekday: 10000, weekend: 12000 },
+    '내야 지정석 (네이비/레드)': { weekday: 16000, weekend: 19000 },
+    '응원석 (블루/오렌지)': { weekday: 20000, weekend: 24000 },
+    '중앙/익사이팅 존': { weekday: 32000, weekend: 38000 },
+    '테이블석 (1인 기준)': { weekday: 48000, weekend: 55000 }
+  };
+
+  const ITEMS = [
+    { id: 'c1', section: 'custom', cat: '슬로건', seller: '홈런공방', title: '반사 홀로그램 슬로건 (1장부터 주문제작)', price: 14000, sub: '최소 1장 · 당일시안', desc: '원하는 문구·컬러·폰트로 1장부터 제작 가능! 야간 직관 때 플래시 받으면 반짝이는 원단.' },
+    { id: 'c2', section: 'custom', cat: '부채', seller: '홈런공방', title: '투명 아크릴 직관 부채 (도안 제작)', price: 9000, sub: '소량 제작 가능', desc: '직접 그린 그림이나 문구 파일만 올리면 튼튼한 투명 부채로 제작해 드려요.' },
+    { id: 'c3', section: 'custom', cat: '승리부적', seller: '행운부적소', title: '자수 승리부적 커스텀 (이름·등번호 각인)', price: 11000, sub: '문구 선택형', desc: '지갑·폰케이스에 쏙! 원하는 선수 번호나 닉네임을 자수로 넣어드려요.' },
+    { id: 'c4', section: 'custom', cat: '커스텀 키링', seller: '직관메이커', title: '아크릴 양면 컷팅 키링 (자유 도안)', price: 8500, sub: '1개부터 제작', desc: '배트·야구공·모양 자유 컷팅! 고리 컬러 선택 가능.' },
+
+    { id: 'p1', section: 'props', cat: '굿즈존 행거', seller: '덕아웃우드', title: '유니폼 & 응원봉 벽걸이 원목 행거', price: 32000, sub: '바로배송', desc: '방에 나만의 야구 굿즈존 꾸밀 때 딱! 유니폼 2벌 + 키링 걸이 6칸 일체형.' },
+    { id: 'p2', section: 'props', cat: '진열·타공판', seller: '덕아웃우드', title: '아크릴 굿즈존 타공판 & 선반 세트', price: 27000, sub: '바로배송', desc: '포토카드·배지·키링·기념구를 벽이나 책상 위에 깔끔하게 세워두는 진열대.' },
+    { id: 'p3', section: 'props', cat: '키링·스트랩', seller: '직관메이커', title: '야구공 & 배트 비즈 스트랩 키링', price: 11500, sub: '완제품', desc: '응원봉이나 직관 가방에 바로 달기 좋은 핸드메이드 비즈 키링.' },
+    { id: 'p4', section: 'props', cat: '포카·응원봉 소품', seller: '행운부적소', title: '승리 기원 홀로그램 부적 2매 세트', price: 6500, sub: '완제품', desc: '포카 홀더나 탑로더에 끼워 직관 갈 때 들고 가는 기성 승리부적.' }
+  ];
+
+  const DEFAULT_USED = [
+    { id: 'u1', dong: '청주 상당구', team: '한화', kind: '레플리카 유니폼', retailPrice: 89000, title: '한화 홈 레플리카 유니폼 (95) 1회 착용', price: 65000, localMeet: true, safeParcel: false, seller: '직관요정', desc: '사이즈 미스로 한 번 입고 보관만 했어요. 청주 상당구 직거래만 해요!' },
+    { id: 'u2', dong: '서울 송파구', team: 'LG', kind: '공식 응원봉', retailPrice: 45000, title: 'LG 공식 응원봉 + 파우치 세트', price: 39000, localMeet: true, safeParcel: true, seller: '잠실러버', desc: '송파구 직거래 가능하고, 타지역 분은 택배 안전결제로 바로 보내드려요.' },
+    { id: 'u3', dong: '청주 상당구', team: 'KIA', kind: '싸인볼 / 기념구', retailPrice: 35000, title: 'KIA 기념구 + 아크릴 케이스 (정가 양도)', price: 35000, localMeet: true, safeParcel: true, seller: '야구덕후97', desc: '플미 없이 정가 그대로 양도합니다! 직거래, 전국 택배 안전거래 둘 다 열려있어요.' },
+    { id: 'u4', dong: '부산 동래구', team: '공용', kind: '굿즈존 행거 / 진열대', retailPrice: 32000, title: '원목 굿즈존 행거 (미개봉 새상품)', price: 24000, localMeet: false, safeParcel: true, seller: '사직갈매기', desc: '선물 받았는데 자리가 없어서 전국 택배 안전결제로만 팝니다.' },
+    { id: 'u5', dong: '대구 수성구', team: '삼성', kind: '슬로건 / 응원타월', retailPrice: 15000, title: '삼성 라이온즈 블루 응원타월 (새상품)', price: 11000, localMeet: true, safeParcel: true, seller: '라팍요정', desc: '응원타월 1장 여분 있어서 정가 이하로 양도해요!' }
+  ];
+
+  const USED_TEAMS = ['전체 구단', 'LG', '두산', 'KIA', '삼성', 'SSG', '롯데', '한화', 'NC', 'KT', '키움', '공용'];
+  const USED_KINDS = ['전체 품목', '유니폼', '타월·슬로건', '응원봉', '싸인볼', '부적·포카', '진열소품'];
+
+  const DEFAULT_TICKETS = [
+    { id: 't1', dayType: '주말 경기', stadium: '잠실야구장', seat: '응원석 (블루/오렌지)', seatDetail: '209블록 11열 5~6번', date: '2027-04-03 (토) 17:00', qty: 2, retailEach: 24000, priceEach: 24000, seller: '오늘도직관', desc: '갑자기 일정이 생겨 2연석 정가 그대로 양도해요. 모바일 티켓 선물하기 안전결제!' },
+    { id: 't2', dayType: '평일 경기', stadium: '청주야구장', seat: '내야 지정석 (네이비/레드)', seatDetail: '104구역 5열 12번', date: '2027-04-07 (수) 18:30', qty: 1, retailEach: 16000, priceEach: 13000, seller: '청주이글스', desc: '야근 때문에 못 가서 정가보다 3천 원 싸게 양도합니다!' },
+    { id: 't3', dayType: '주말 경기', stadium: '수원 KT위즈파크', seat: '테이블석 (1인 기준)', seatDetail: '중앙 302블록 2열 1~2번', date: '2027-04-11 (일) 14:00', qty: 2, retailEach: 55000, priceEach: 50000, seller: '야구사랑', desc: '2인 테이블석 일괄 양도 (장당 5만 원, 정가 이하). 입장 확인 후 정산!' }
+  ];
+
+  const DEFAULT_SELLERS = [
+    { id: 's1', type: 'custom', name: '홈런공방', items: ['슬로건', '부채'], plan: '월 입점 3만 원', desc: '1장부터 가능한 슬로건·투명 부채 주문제작 전문 공방' },
+    { id: 's2', type: 'custom', name: '패치랩', items: ['슬로건', '커스텀 키링'], plan: '수수료 12%', desc: '소량 응원 타월·직관 단체 굿즈 빠른 제작' },
+    { id: 's3', type: 'props', name: '덕아웃우드', items: ['굿즈존 행거', '진열·타공판'], plan: '수수료 12% + 상단광고', desc: '원목 유니폼 행거, 아크릴 타공판 등 홈 굿즈존 인테리어 전문' },
+    { id: 's4', type: 'props', name: '룸볼파크', items: ['굿즈존 행거'], plan: '월 입점 3만 원', desc: '자취방용 스탠딩 철제 행거 & 직관 수납 바구니 판매' },
+    { id: 's5', type: 'both', name: '행운부적소', items: ['승리부적', '포카 소품'], plan: '수수료 12%', desc: '완제품 승리부적 판매 + 이름 각인 자수 부적 주문제작 병행' }
+  ];
+
+  let mode = 'custom';
+  let selectedCat = '전체';
+  let myDong = localStorage.getItem('dugout_dong') || '청주 상당구';
+  let sellerFilter = 'all';
+  let wishlist = JSON.parse(localStorage.getItem('dugout_wish_v5') || '[]');
+  let customSellers = JSON.parse(localStorage.getItem('dugout_sellers_v2') || '[]');
+  let customUsed = JSON.parse(localStorage.getItem('dugout_used_v2') || '[]');
+  let customTickets = JSON.parse(localStorage.getItem('dugout_tickets_v1') || '[]');
+  let bannedSellers = JSON.parse(localStorage.getItem('dugout_banned_v1') || '[]');
+  let ticketOrders = JSON.parse(localStorage.getItem('dugout_ticket_orders_v1') || '{}');
+  let currentUser = JSON.parse(localStorage.getItem('dugout_user_v1') || 'null');
+  let customComm = JSON.parse(localStorage.getItem('dugout_comm_v1') || '[]');
+  let activeTheme = localStorage.getItem('dugout_theme_v1') || '기본 (야구장 잔디)';
+  let commStadium = '전체 구장';
+  let commKind = 'all';
+  let usedTeam = '전체 구단';
+  let usedKind = '전체 품목';
+
+  function applyTheme(themeName) {
+    const t = TEAM_THEMES[themeName] || TEAM_THEMES['기본 (야구장 잔디)'];
+    activeTheme = themeName;
+    localStorage.setItem('dugout_theme_v1', themeName);
+    document.documentElement.style.setProperty('--turf', t.turf);
+    document.documentElement.style.setProperty('--turf-deep', t.deep);
+    document.documentElement.style.setProperty('--stitch', t.accent);
+  }
+
+  function getLevelInfo(temp) {
+    if (temp >= 80) return { lv: '👑 스카이박스', color: '#c9332b' };
+    if (temp >= 60) return { lv: '💎 프리미엄석', color: '#8a2be2' };
+    if (temp >= 40) return { lv: '🍽️ 테이블석', color: '#d98a16' };
+    if (temp >= 20) return { lv: '⚾ 내야석', color: '#0e7a4d' };
+    return { lv: '🌱 외야석', color: '#1c3d6e' };
+  }
+
+  function bumpTemp(delta, reason) {
+    if (!currentUser) return false;
+    const prev = currentUser.temp ?? 10.0;
+    const prevLv = getLevelInfo(prev).lv;
+    const next = Math.min(100, +(prev + delta).toFixed(1));
+    currentUser.temp = next;
+    localStorage.setItem('dugout_user_v1', JSON.stringify(currentUser));
+    const nextLv = getLevelInfo(next).lv;
+    if (prevLv !== nextLv) {
+      showToast(`🎉 ${reason} (+${delta}°C) → ${nextLv} 승급!`);
+    } else {
+      showToast(`🔥 ${reason}! 매너온도 +${delta}°C (${next}°C)`);
+    }
+    return true;
+  }
+
+  function syncAuthBtn() {
+    const btn = document.getElementById('openAuthBtn');
+    if (!btn) return;
+    if (!currentUser) {
+      btn.textContent = '👤 로그인';
+    } else {
+      btn.textContent = currentUser.accountType === 'business'
+        ? `🏪 ${currentUser.name}`
+        : `👤 ${currentUser.name}`;
+    }
+  }
+
+  function maskSeatNum(detail) {
+    if (!detail) return '상세좌석';
+    return detail.replace(/\s*\d+(?:[~,-]\d+)*번/g, '').trim();
+  }
+
+  function getSellers() { return [...DEFAULT_SELLERS, ...customSellers]; }
+  function getUsed() { return [...customUsed, ...DEFAULT_USED]; }
+  function getTickets() { return [...customTickets, ...DEFAULT_TICKETS]; }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2100);
+  }
+
+  function itemSVG(cat, color) {
+    if (cat === 'TICKET') {
+      return `<svg width="96" height="64" viewBox="0 0 96 64"><path d="M10 14 H86 V26 A6 6 0 0 0 86 38 V50 H10 V38 A6 6 0 0 0 10 26 Z" fill="${color}"/><line x1="64" y1="16" x2="64" y2="48" stroke="#fff" stroke-width="2" stroke-dasharray="4 3"/><text x="37" y="36" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">TICKET</text></svg>`;
+    }
+    if (cat.includes('슬로건')) {
+      return `<svg width="96" height="68" viewBox="0 0 96 68"><rect x="8" y="16" width="80" height="36" rx="6" fill="${color}"/><rect x="14" y="22" width="68" height="24" rx="3" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="4 3"/><text x="48" y="39" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">CUSTOM</text></svg>`;
+    }
+    if (cat.includes('부적')) {
+      return `<svg width="72" height="84" viewBox="0 0 72 84"><path d="M22 14 L50 14 L56 26 L56 72 L16 72 L16 26 Z" fill="${color}" stroke="#fff" stroke-width="2"/><circle cx="36" cy="14" r="4" fill="#d98a16"/><text x="36" y="48" text-anchor="middle" fill="#fff" font-size="15" font-weight="800">勝</text></svg>`;
+    }
+    if (cat.includes('부채')) {
+      return `<svg width="80" height="84" viewBox="0 0 80 84"><circle cx="40" cy="34" r="24" fill="${color}" opacity="0.9"/><circle cx="40" cy="34" r="18" fill="none" stroke="#fff" stroke-width="2"/><rect x="36" y="56" width="8" height="22" rx="4" fill="#555"/></svg>`;
+    }
+    if (cat.includes('행거') || cat.includes('타공판')) {
+      return `<svg width="90" height="76" viewBox="0 0 90 76"><rect x="10" y="14" width="70" height="10" rx="4" fill="#8b5a2b"/><circle cx="24" cy="32" r="4" fill="#444"/><circle cx="45" cy="32" r="4" fill="#444"/><circle cx="66" cy="32" r="4" fill="#444"/><path d="M28 38 L62 38 L68 50 L60 54 L56 48 L56 66 L34 66 L34 48 L30 54 L22 50 Z" fill="${color}"/></svg>`;
+    }
+    return `<svg width="76" height="80" viewBox="0 0 76 80"><circle cx="38" cy="24" r="18" fill="#fff" stroke="${color}" stroke-width="2.5"/><path d="M28 13 Q36 24 28 35 M48 13 Q40 24 48 35" stroke="#c9332b" stroke-width="2" fill="none"/><rect x="26" y="50" width="24" height="18" rx="4" fill="${color}"/></svg>`;
+  }
+
+  function renderBanner() {
+    const b = document.getElementById('sectionBanner');
+    if (mode === 'custom') {
+      b.innerHTML = `<div><strong>🎨 굿즈 주문제작 업체</strong><span>슬로건 · 승리부적 · 부채 등 내 도안/문구로 직접 제작</span></div>`;
+    } else if (mode === 'props') {
+      b.innerHTML = `<div><strong>🛒 굿즈존 · 직관 소품 판매</strong><span>행거 · 타공판 · 키링 등 바로 구매해서 쓰는 완제품</span></div>`;
+    } else if (mode === 'used') {
+      b.innerHTML = `
+        <div>
+          <strong>⚾ 야구 물품 전용 · 정가 이하 중고거래</strong>
+          <span>시세 자동 조회로 플미(정가 초과) 차단! 전국 노출은 택배 안전결제(5%)</span>
+        </div>
+        <select class="dong-select" id="dongSelect" aria-label="내 동네 선택">
+          ${DONGS.map(d => `<option value="${d}" ${d === myDong ? 'selected' : ''}>📍 ${d}</option>`).join('')}
+        </select>
+      `;
+      document.getElementById('dongSelect').onchange = (e) => {
+        myDong = e.target.value;
+        localStorage.setItem('dugout_dong', myDong);
+        renderItems();
+      };
+    } else if (mode === 'ticket') {
+      b.innerHTML = `
+        <div>
+          <strong>🎫 무암표 · 정가 이하 티켓 양도</strong>
+          <span>좌석 정가 초과(암표) 등록 원천 차단! 안전결제 수수료 건당 1,000원</span>
+        </div>
+      `;
+    }
+  }
+
+  function renderCats() {
+    const el = document.getElementById('catRow');
+    const cats = mode === 'custom' ? CUSTOM_CATS : (mode === 'props' ? PROPS_CATS : (mode === 'used' ? USED_FILTERS : TICKET_FILTERS));
+    if (!cats.includes(selectedCat)) selectedCat = cats[0];
+    let html = cats.map(c => `
+      <button class="cat-btn ${selectedCat === c ? 'active' : ''}" data-cat="${c}">${c}</button>
+    `).join('');
+
+    if (mode === 'used') {
+      html += `
+        <div style="flex:0 0 100%; display:flex; gap:6px; overflow-x:auto; padding-top:4px;">
+          ${USED_TEAMS.map(t => `<button class="cat-btn ${usedTeam === t ? 'active' : ''}" data-uteam="${t}" style="min-height:32px; font-size:12px;">${t}</button>`).join('')}
+        </div>
+        <div style="flex:0 0 100%; display:flex; gap:6px; overflow-x:auto;">
+          ${USED_KINDS.map(k => `<button class="cat-btn ${usedKind === k ? 'active' : ''}" data-ukind="${k}" style="min-height:32px; font-size:12px;">${k}</button>`).join('')}
+        </div>
+      `;
+      el.style.flexWrap = 'wrap';
+    } else {
+      el.style.flexWrap = 'nowrap';
+    }
+
+    el.innerHTML = html;
+    el.querySelectorAll('[data-cat]').forEach(btn => {
+      btn.onclick = () => { selectedCat = btn.dataset.cat; renderCats(); renderItems(); };
+    });
+    el.querySelectorAll('[data-uteam]').forEach(btn => {
+      btn.onclick = () => { usedTeam = btn.dataset.uteam; renderCats(); renderItems(); };
+    });
+    el.querySelectorAll('[data-ukind]').forEach(btn => {
+      btn.onclick = () => { usedKind = btn.dataset.ukind; renderCats(); renderItems(); };
+    });
+  }
+
+  function updateSummary() {
+    document.getElementById('wishCount').textContent = wishlist.length;
+    const all = [...ITEMS, ...getUsed(), ...getTickets()];
+    const fee = all.filter(x => wishlist.includes(x.id)).reduce((s, x) => {
+      if (x.stadium) return s + 1000;
+      if (x.dong) return s + (x.safeParcel ? Math.round(x.price * 0.05) : 0);
+      return s + Math.round(x.price * 0.12);
+    }, 0);
+    document.getElementById('feePreview').textContent = fee.toLocaleString() + '원';
+  }
+
+  function isMine(item) {
+    const owner = item.seller || item.author;
+    if (currentUser) return owner === currentUser.name;
+    return !!item.isMine;
+  }
+
+  function renderItems() {
+    const el = document.getElementById('itemsGrid');
+
+    if (mode === 'ticket') {
+      const list = getTickets().filter(t =>
+        !bannedSellers.includes(t.seller) &&
+        (selectedCat === '전체 경기' || t.dayType === selectedCat)
+      );
+      if (!list.length) {
+        el.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:36px 12px; color:var(--muted);">표시할 양도 티켓이 없어요. (정지된 계정의 티켓은 자동 숨김 처리돼요)</div>`;
+        return;
+      }
+      el.innerHTML = list.map(t => {
+        const wished = wishlist.includes(t.id);
+        const total = t.priceEach * t.qty;
+        const diffPct = Math.round((1 - t.priceEach / t.retailEach) * 100);
+        const retailBadge = diffPct > 0 ? `✅ 정가대비 -${diffPct}%` : `✅ 정가 양도`;
+        const order = ticketOrders[t.id];
+        const statusTag = order
+          ? (order.status === 'completed' ? '🏁 거래완료' : '🔒 거래중(보관)')
+          : `${t.stadium} · ${t.qty}매`;
+        const statusBg = order
+          ? (order.status === 'completed' ? '#556159' : 'var(--gold)')
+          : 'var(--safe)';
+        return `
+          <div class="card" data-ticket="${t.id}" style="${order && order.status === 'completed' ? 'opacity:0.7;' : ''}">
+            <div class="thumb">
+              <span class="kind-tag" style="background:${statusBg}">${statusTag}</span>
+              <button class="wish-btn" data-wish="${t.id}" aria-label="찜하기">${wished ? '❤️' : '🤍'}</button>
+              ${itemSVG('TICKET', order ? '#556159' : '#0e7a4d')}
+            </div>
+            <div class="card-body">
+              <div class="maker-line">${t.date} · ${t.seller}</div>
+              <h3 class="item-title">${t.seat} (${maskSeatNum(t.seatDetail)})</h3>
+              <div class="retail-line">${retailBadge} (정가 ${t.retailEach.toLocaleString()}원)</div>
+              <div class="price-row">
+                <span class="price">${total.toLocaleString()}원</span>
+                <span class="badge-safe">${order ? (order.status === 'completed' ? '판매종료' : '채팅중') : '수수료 1,000원'}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      el.querySelectorAll('.wish-btn').forEach(btn => {
+        btn.onclick = (e) => { e.stopPropagation(); toggleWish(btn.dataset.wish); };
+      });
+      el.querySelectorAll('.card').forEach(card => {
+        card.onclick = () => openTicketSheet(card.dataset.ticket);
+      });
+      return;
+    }
+
+    if (mode === 'used') {
+      const list = getUsed().filter(u => {
+        const visibleLocal = u.localMeet && u.dong === myDong;
+        const visibleNation = u.safeParcel;
+        const passTrade = selectedCat === '📍 우리동네 직거래' ? visibleLocal : (selectedCat === '📦 전국 택배 안전거래' ? visibleNation : (visibleLocal || visibleNation));
+        const passTeam = usedTeam === '전체 구단' || (u.team || '공용') === usedTeam;
+        const k = u.kind || '';
+        const passKind = usedKind === '전체 품목'
+          || (usedKind === '유니폼' && k.includes('유니폼'))
+          || (usedKind === '타월·슬로건' && (k.includes('타월') || k.includes('슬로건')))
+          || (usedKind === '응원봉' && k.includes('응원봉'))
+          || (usedKind === '싸인볼' && k.includes('싸인볼'))
+          || (usedKind === '부적·포카' && (k.includes('부적') || k.includes('포카')))
+          || (usedKind === '진열소품' && (k.includes('행거') || k.includes('진열')));
+        return passTrade && passTeam && passKind;
+      });
+
+      if (!list.length) {
+        el.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:36px 12px; color:var(--muted);"><b>${myDong}</b> 근처 직거래 야구 물품이 아직 없어요.<br>상단 '+ 야구 중고 올리기'로 직접 올려보세요!</div>`;
+        return;
+      }
+
+      el.innerHTML = list.map(u => {
+        const wished = wishlist.includes(u.id);
+        const tagText = u.safeParcel ? (u.dong === myDong && u.localMeet ? '직거래+안전택배' : '전국 안전거래') : `${u.dong} 직거래`;
+        const tagColor = u.safeParcel ? 'var(--safe)' : 'var(--gold)';
+        const diffPct = u.retailPrice ? Math.round((1 - u.price / u.retailPrice) * 100) : 0;
+        const retailBadge = diffPct > 0 ? `✅ 정가대비 -${diffPct}%` : `✅ 정가 양도`;
+        return `
+          <div class="card" data-used="${u.id}">
+            <div class="thumb">
+              <span class="kind-tag" style="background:${tagColor}">${tagText}</span>
+              <button class="wish-btn" data-wish="${u.id}" aria-label="찜하기">${wished ? '❤️' : '🤍'}</button>
+              ${itemSVG(u.title, u.safeParcel ? '#0e7a4d' : '#d98a16')}
+            </div>
+            <div class="card-body">
+              <div class="maker-line">📍 ${u.dong} · ${u.seller}</div>
+              <h3 class="item-title">${u.title}</h3>
+              <div class="retail-line">${retailBadge} (정가 ${u.retailPrice.toLocaleString()}원)</div>
+              <div class="price-row">
+                <span class="price">${u.price.toLocaleString()}원</span>
+                ${u.safeParcel ? '<span class="badge-safe">안전결제 5%</span>' : '<span class="badge-sub">직거래 0원</span>'}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      el.querySelectorAll('.wish-btn').forEach(btn => {
+        btn.onclick = (e) => { e.stopPropagation(); toggleWish(btn.dataset.wish); };
+      });
+      el.querySelectorAll('.card').forEach(card => {
+        card.onclick = () => openUsedSheet(card.dataset.used);
+      });
+      return;
+    }
+
+    const list = ITEMS.filter(g =>
+      g.section === mode && (selectedCat === '전체' || g.cat === selectedCat)
+    );
+    el.innerHTML = list.map(g => {
+      const wished = wishlist.includes(g.id);
+      const isCustom = g.section === 'custom';
+      return `
+        <div class="card" data-id="${g.id}">
+          <div class="thumb">
+            <span class="kind-tag" style="background:${isCustom ? 'var(--stitch)' : 'var(--navy)'}">${isCustom ? '주문제작' : '완제품'}</span>
+            <button class="wish-btn" data-wish="${g.id}" aria-label="찜하기">${wished ? '❤️' : '🤍'}</button>
+            ${itemSVG(g.cat, isCustom ? '#c9332b' : '#1c3d6e')}
+          </div>
+          <div class="card-body">
+            <div class="maker-line">${g.seller} · ${g.cat}</div>
+            <h3 class="item-title">${g.title}</h3>
+            <div class="price-row">
+              <span class="price">${g.price.toLocaleString()}원</span>
+              <span class="badge-sub">${g.sub}</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    el.querySelectorAll('.wish-btn').forEach(btn => {
+      btn.onclick = (e) => { e.stopPropagation(); toggleWish(btn.dataset.wish); };
+    });
+    el.querySelectorAll('.card').forEach(card => {
+      card.onclick = () => openItemSheet(card.dataset.id);
+    });
+  }
+
+  function toggleWish(id) {
+    if (wishlist.includes(id)) wishlist = wishlist.filter(x => x !== id);
+    else wishlist.push(id);
+    localStorage.setItem('dugout_wish_v5', JSON.stringify(wishlist));
+    renderItems();
+    updateSummary();
+  }
+
+  function renderSellers() {
+    const fEl = document.getElementById('sellerFilterRow');
+    const filters = [
+      { id: 'all', label: '전체' },
+      { id: 'custom', label: '🎨 제작업체' },
+      { id: 'props', label: '🛒 소품 판매' }
+    ];
+    fEl.innerHTML = filters.map(f => `
+      <button class="cat-btn ${sellerFilter === f.id ? 'active' : ''}" data-f="${f.id}">${f.label}</button>
+    `).join('');
+    fEl.querySelectorAll('.cat-btn').forEach(btn => {
+      btn.onclick = () => { sellerFilter = btn.dataset.f; renderSellers(); };
+    });
+
+    const list = getSellers().filter(s =>
+      sellerFilter === 'all' || s.type === sellerFilter || s.type === 'both'
+    );
+    document.getElementById('sellerList').innerHTML = list.map(s => {
+      const typeLabel = s.type === 'custom' ? '제작업체' : (s.type === 'props' ? '소품 판매' : '제작+소품');
+      const typeBg = s.type === 'custom' ? 'var(--stitch)' : (s.type === 'props' ? 'var(--navy)' : 'var(--turf)');
+      return `
+        <div class="maker-card">
+          <div class="maker-head">
+            <div style="display:flex; align-items:center; gap:6px;">
+              <h3 class="maker-name">${s.name}</h3>
+              <span class="type-pill" style="background:${typeBg}">${typeLabel}</span>
+            </div>
+            <span class="plan-pill">${s.plan}</span>
+          </div>
+          <p class="maker-desc">${s.desc}</p>
+          <div class="maker-tags">${s.items.map(i => `<span class="tag-pill">${i}</span>`).join('')}</div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function openSheet(html) {
+    document.getElementById('sheetContent').innerHTML = html;
+    document.getElementById('sheetBackdrop').classList.add('open');
+    document.getElementById('closeSheetBtn').onclick = () => {
+      document.getElementById('sheetBackdrop').classList.remove('open');
+    };
+  }
+
+  function openItemSheet(id) {
+    const g = ITEMS.find(x => x.id === id);
+    const isCustom = g.section === 'custom';
+    openSheet(`
+      <div class="sheet-top">
+        <h2 class="sheet-title">${g.title}</h2>
+        <button class="close-btn" id="closeSheetBtn">✕</button>
+      </div>
+      <div class="detail-box" style="display:flex; align-items:center; gap:14px;">
+        <div>${itemSVG(g.cat, isCustom ? '#c9332b' : '#1c3d6e')}</div>
+        <div>
+          <div style="font-size:12px; color:var(--muted); font-weight:700;">${g.seller} · ${isCustom ? '주문제작' : '완제품 소품'} · ${g.cat}</div>
+          <div style="font-size:20px; font-weight:800; margin:4px 0;">${g.price.toLocaleString()}원</div>
+          <div style="font-size:12px; color:var(--stitch); font-weight:700;">예상 수수료(12%): ${Math.round(g.price * 0.12).toLocaleString()}원</div>
+        </div>
+      </div>
+      <p style="font-size:14px; margin:0 0 14px;">${g.desc}</p>
+      <button class="primary-btn" onclick="document.getElementById('sheetBackdrop').classList.remove('open'); showToast('${isCustom ? '제작 의뢰' : '소품 구매'} 창으로 연결돼요!');">
+        ${isCustom ? '제작업체에 견적·주문 넣기' : '소품 판매처로 이동하기'}
+      </button>
+    `);
+  }
+
+  function openUsedSheet(id) {
+    const u = getUsed().find(x => x.id === id);
+    const safeFee = Math.round(u.price * 0.05);
+    openSheet(`
+      <div class="sheet-top">
+        <h2 class="sheet-title">${u.title}</h2>
+        <button class="close-btn" id="closeSheetBtn">✕</button>
+      </div>
+      <div class="detail-box">
+        <div style="font-size:12px; color:var(--muted); font-weight:700;">📍 ${u.dong} · 판매자 ${u.seller} · ${u.kind}</div>
+        <div style="font-size:22px; font-weight:800; margin:6px 0;">${u.price.toLocaleString()}원</div>
+        <div style="font-size:12px; color:var(--safe); font-weight:700; margin-bottom:6px;">✅ 플미 차단 인증 · 공식 정가 ${u.retailPrice.toLocaleString()}원 이하</div>
+        <div style="font-size:13px; color:var(--ink);">${u.desc}</div>
+      </div>
+      ${u.safeParcel ? `
+        <div class="detail-box" style="border-color:var(--safe); background:rgba(14,122,77,0.06);">
+          <strong style="font-size:13px; color:var(--safe);">🛡️ 전국 택배 안전거래 가능</strong>
+          <div style="font-size:12px; color:var(--muted); margin-top:4px;">
+            구매자가 결제하면 마켓이 돈을 보관하고, 택배 수령 확인 후 정산돼요.<br>
+            <b>우리 마켓 안전결제 수수료(5%): ${safeFee.toLocaleString()}원</b>
+          </div>
+        </div>
+        <button class="primary-btn" id="usedPayBtn" style="background:var(--safe); margin-bottom:8px;">
+          🛡️ 안전결제로 택배 구매하기 (+${safeFee.toLocaleString()}원 수수료)
+        </button>
+      ` : ''}
+      ${u.localMeet && u.dong === myDong ? `
+        <button class="primary-btn" style="background:var(--turf); margin-bottom:8px;" onclick="document.getElementById('sheetBackdrop').classList.remove('open'); showToast('${u.dong} 직거래 채팅이 열려요!');">
+          📍 ${u.dong} 직거래 채팅하기 (수수료 0원)
+        </button>
+      ` : ''}
+      ${isMine(u) ? `
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:4px;">
+          <button class="primary-btn" id="editUsedBtn" style="background:var(--navy);">✏️ 수정하기</button>
+          <button class="primary-btn" id="delUsedBtn" style="background:#556159;">🗑️ 삭제하기</button>
+        </div>
+      ` : ''}
+    `);
+
+    const euBtn = document.getElementById('editUsedBtn');
+    if (euBtn) euBtn.onclick = () => openUsedPostSheet(u);
+    const duBtn = document.getElementById('delUsedBtn');
+    if (duBtn) duBtn.onclick = () => {
+      customUsed = customUsed.filter(x => x.id !== u.id);
+      localStorage.setItem('dugout_used_v2', JSON.stringify(customUsed));
+      document.getElementById('sheetBackdrop').classList.remove('open');
+      renderItems();
+      showToast('중고 글이 삭제됐어요.');
+    };
+
+    const upBtn = document.getElementById('usedPayBtn');
+    if (upBtn) {
+      upBtn.onclick = () => {
+        openCheckoutSheet({
+          title: u.title,
+          itemPrice: u.price,
+          fee: safeFee,
+          seller: u.seller,
+          onSuccess: () => {
+            document.getElementById('sheetBackdrop').classList.remove('open');
+            showToast(`결제 완료! 마켓이 ${u.price.toLocaleString()}원을 보관하고 택배 발송을 기다려요.`);
+          }
+        });
+      };
+    }
+  }
+
+  function openTicketSheet(id) {
+    const t = getTickets().find(x => x.id === id);
+    const total = t.priceEach * t.qty;
+    const safeFee = 1000;
+    const order = ticketOrders[id];
+
+    if (order) {
+      const isDone = order.status === 'completed';
+      openSheet(`
+        <div class="sheet-top">
+          <h2 class="sheet-title">💬 양도 채팅 · ${t.stadium}</h2>
+          <button class="close-btn" id="closeSheetBtn">✕</button>
+        </div>
+        <div class="detail-box" style="border-color:${isDone ? 'var(--line)' : 'var(--gold)'};">
+          <div style="font-size:12px; font-weight:800; color:${isDone ? 'var(--muted)' : 'var(--gold)'};">
+            ${isDone ? '🏁 거래완료 · 판매자에게 정산 완료 (다른 사람 구매 불가)' : `🔒 안전결제 보관중 · ${total.toLocaleString()}원 + 수수료 1,000원`}
+          </div>
+          <div style="font-size:13px; margin-top:4px; font-weight:700;">💺 전체 좌석: ${t.seatDetail}</div>
+          <div style="font-size:12px; color:var(--muted); margin-top:2px;">
+            ${isDone ? '구매확정이 완료되어 판매자에게 대금이 지급됐어요.' : '구매자가 [구매확정]을 누르기 전까지 마켓이 돈을 보관해요. (미확정 시 경기 시작 후 24시간 내 이의제기 없으면 자동 정산 · 핀번호 전송 증빙 문의 시 운영자 수동 정산)'}
+          </div>
+        </div>
+        <div class="detail-box" id="chatBox" style="max-height:190px; overflow-y:auto; display:flex; flex-direction:column; gap:8px;">
+          ${order.messages.map(m => `
+            <div style="align-self:${m.from === 'buyer' ? 'flex-end' : 'flex-start'}; max-width:85%; background:${m.from === 'buyer' ? 'var(--turf)' : 'var(--surface)'}; color:${m.from === 'buyer' ? '#fff' : 'var(--ink)'}; border:1px solid var(--line); padding:8px 11px; border-radius:12px; font-size:13px;">
+              <div style="font-size:10px; opacity:0.75; margin-bottom:2px;">${m.from === 'buyer' ? '나(구매자)' : t.seller + '(판매자)'}</div>
+              ${m.text}
+            </div>
+          `).join('')}
+        </div>
+        ${!isDone ? `
+          <div style="display:flex; gap:6px; margin-bottom:10px;">
+            <input id="chatInput" placeholder="판매자에게 메시지 보내기..." style="flex:1; min-height:44px; padding:8px 12px; border-radius:10px; border:1.5px solid var(--line); background:var(--chalk); color:var(--ink); font-family:inherit;">
+            <button id="sendChatBtn" style="min-height:44px; padding:0 14px; border-radius:10px; border:none; background:var(--turf); color:#fff; font-weight:700; cursor:pointer;">전송</button>
+          </div>
+          <button class="primary-btn" id="confirmPurchaseBtn" style="background:var(--safe); margin-bottom:8px;">
+            ✅ 티켓/핀번호 수령 · 구매확정 (판매자 정산)
+          </button>
+        ` : ''}
+        <button class="primary-btn" style="background:#3d4440;" onclick="banSeller('${t.seller}')">
+          🚨 암표·허위티켓 신고 (계정 영구 정지)
+        </button>
+      `);
+
+      if (!isDone) {
+        document.getElementById('sendChatBtn').onclick = () => {
+          const txt = document.getElementById('chatInput').value.trim();
+          if (!txt) return;
+          ticketOrders[id].messages.push({ from: 'buyer', text: txt });
+          localStorage.setItem('dugout_ticket_orders_v1', JSON.stringify(ticketOrders));
+          openTicketSheet(id);
+        };
+        document.getElementById('confirmPurchaseBtn').onclick = () => {
+          ticketOrders[id].status = 'completed';
+          ticketOrders[id].messages.push({ from: 'buyer', text: '티켓 확인했어요! 구매확정 눌렀습니다 😊' });
+          localStorage.setItem('dugout_ticket_orders_v1', JSON.stringify(ticketOrders));
+          renderItems();
+          openTicketSheet(id);
+          if (!bumpTemp(5.0, '클린 티켓 거래완료')) {
+            showToast('구매확정 완료! 보관중이던 대금이 판매자에게 정산됐어요.');
+          }
+        };
+      }
+      return;
+    }
+
+    openSheet(`
+      <div class="sheet-top">
+        <h2 class="sheet-title">🎫 ${t.stadium} · ${t.seat}</h2>
+        <button class="close-btn" id="closeSheetBtn">✕</button>
+      </div>
+      <div class="detail-box">
+        <div style="font-size:12px; color:var(--muted); font-weight:700;">${t.date} (${t.dayType}) · ${t.qty}매 · 판매자 ${t.seller}</div>
+        <div style="font-size:14px; font-weight:800; color:var(--turf); margin-top:4px;">💺 ${maskSeatNum(t.seatDetail)} <span style="font-size:11px; color:var(--muted); font-weight:600;">(정확한 좌석 번호는 결제 후 채팅에서 공개)</span></div>
+        <div style="font-size:22px; font-weight:800; margin:6px 0;">총 ${total.toLocaleString()}원 <span style="font-size:13px; font-weight:600; color:var(--muted);">(1매 ${t.priceEach.toLocaleString()}원)</span></div>
+        <div style="font-size:12px; color:var(--safe); font-weight:700; margin-bottom:6px;">✅ 암표 차단 인증 · 좌석 정가 ${t.retailEach.toLocaleString()}원 이하</div>
+        <div style="font-size:13px; color:var(--ink);">${t.desc}</div>
+      </div>
+      <div class="detail-box" style="border-color:var(--safe); background:rgba(14,122,77,0.06);">
+        <strong style="font-size:13px; color:var(--safe);">🛡️ 에스크로 안전결제 + 전용 채팅</strong>
+        <div style="font-size:12px; color:var(--muted); margin-top:4px;">
+          결제하시면 다른 사람은 못 사게 잠기고 <b>전용 채팅방</b>이 열려요. 핀번호·티켓 수령 후 <b>[구매확정]</b> 시 정산되며, 미확정 시에도 경기 시작 후 24시간 내 이의제기 없으면 자동 정산(또는 증빙 문의 시 수동 정산)됩니다.<br>
+          <b>우리 마켓 안전결제 수수료(정액): 1,000원</b>
+        </div>
+      </div>
+      <button class="primary-btn" id="startEscrowBtn" style="background:var(--safe); margin-bottom:8px;">
+        🛡️ 안전결제하고 채팅방 열기 (+1,000원 수수료)
+      </button>
+      <button class="primary-btn" style="background:#3d4440; margin-bottom:8px;" onclick="banSeller('${t.seller}')">
+        🚨 암표·웃돈 요구 / 재판매 신고 (계정 정지)
+      </button>
+      ${isMine(t) ? `
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <button class="primary-btn" id="editTicketBtn" style="background:var(--navy);">✏️ 수정하기</button>
+          <button class="primary-btn" id="delTicketBtn" style="background:#556159;">🗑️ 삭제하기</button>
+        </div>
+      ` : ''}
+    `);
+
+    const etBtn = document.getElementById('editTicketBtn');
+    if (etBtn) etBtn.onclick = () => openTicketPostSheet(t);
+    const dtBtn = document.getElementById('delTicketBtn');
+    if (dtBtn) dtBtn.onclick = () => {
+      customTickets = customTickets.filter(x => x.id !== t.id);
+      localStorage.setItem('dugout_tickets_v2', JSON.stringify(customTickets));
+      document.getElementById('sheetBackdrop').classList.remove('open');
+      renderItems();
+      showToast('티켓 양도 글이 삭제됐어요.');
+    };
+
+    document.getElementById('startEscrowBtn').onclick = () => {
+      openCheckoutSheet({
+        title: `${t.stadium} · ${t.seat} (${t.qty}매)`,
+        itemPrice: total,
+        fee: safeFee,
+        seller: t.seller,
+        onSuccess: () => {
+          ticketOrders[id] = {
+            status: 'escrow',
+            messages: [
+              { from: 'seller', text: `안녕하세요! 안전결제 확인됐어요 😊 전체 좌석은 [${t.seatDetail}] 이고, 예매 핀번호는 [PIN-9705-1388] 입니다. 확인 후 구매확정 부탁드려요!` }
+            ]
+          };
+          localStorage.setItem('dugout_ticket_orders_v1', JSON.stringify(ticketOrders));
+          renderItems();
+          openTicketSheet(id);
+          showToast('결제 완료! 마켓이 대금을 보관하고 채팅방이 열렸어요.');
+        }
+      });
+    };
+  }
+
+  function openCheckoutSheet({ title, itemPrice, fee, seller, onSuccess }) {
+    const totalPay = itemPrice + fee;
+    openSheet(`
+      <div class="sheet-top">
+        <h2 class="sheet-title">💳 안전결제하기</h2>
+        <button class="close-btn" id="closeSheetBtn">✕</button>
+      </div>
+      <div class="detail-box">
+        <div style="font-size:12px; color:var(--muted); font-weight:700;">판매자 ${seller} · 에스크로 보호 거래</div>
+        <div style="font-size:15px; font-weight:800; margin:4px 0 10px;">${title}</div>
+        <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px;">
+          <span>상품/티켓 금액</span><span>${itemPrice.toLocaleString()}원</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:13px; color:var(--safe); margin-bottom:8px;">
+          <span>안전결제 수수료 (우리 마켓 몫)</span><span>+${fee.toLocaleString()}원</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:17px; font-weight:800; border-top:1px solid var(--line); padding-top:8px;">
+          <span>총 결제 금액</span><span style="color:var(--stitch);">${totalPay.toLocaleString()}원</span>
+        </div>
+      </div>
+      <div class="field">
+        <label>결제 수단 선택</label>
+        <label class="check-row" style="margin-bottom:6px;"><input type="radio" name="payMethod" value="토스페이" checked><span>💙 토스페이 (간편결제)</span></label>
+        <label class="check-row" style="margin-bottom:6px;"><input type="radio" name="payMethod" value="카카오페이"><span>💛 카카오페이</span></label>
+        <label class="check-row"><input type="radio" name="payMethod" value="신용/체크카드"><span>💳 신용 · 체크카드</span></label>
+      </div>
+      <p style="font-size:11px; color:var(--muted); margin:0 0 12px;">
+        * 프로토타입 모의 결제창입니다. 실제 서비스 시 사업자등록 후 토스페이먼츠·포트원 등 PG사가 연동됩니다.
+      </p>
+      <button class="primary-btn" id="confirmPayBtn" style="background:var(--safe);">
+        ${totalPay.toLocaleString()}원 안전결제 완료하기
+      </button>
+    `);
+    document.getElementById('confirmPayBtn').onclick = onSuccess;
+  }
+
+  function openAuthSheet(defaultTab = 'login') {
+    let authTab = defaultTab;
+    function renderAuth() {
+      if (currentUser) {
+        const temp = currentUser.temp ?? 12.0;
+        const lvInfo = getLevelInfo(temp);
+        const pct = Math.min(100, Math.max(3, Math.round(temp)));
+        const isBiz = currentUser.accountType === 'business';
+        openSheet(`
+          <div class="sheet-top">
+            <h2 class="sheet-title">${isBiz ? '🏪 사업자 내 정보' : '👤 내 직관 프로필'}</h2>
+            <button class="close-btn" id="closeSheetBtn">✕</button>
+          </div>
+          <div class="detail-box">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <div>
+                <div style="font-size:17px; font-weight:800;">${currentUser.name}님</div>
+                <div style="font-size:12px; color:var(--muted); margin-top:2px;">
+                  ${isBiz ? `🏢 사업자 파트너 (${currentUser.bizNum || '인증됨'})` : `⚾ ${currentUser.team || '응원 구단 미설정'} 팬`} · 📍 ${myDong}
+                </div>
+              </div>
+              <span class="plan-pill" style="background:${lvInfo.color}; color:#fff;">${lvInfo.lv}</span>
+            </div>
+            <div style="margin-top:12px; padding-top:10px; border-top:1px solid var(--line);">
+              <div style="display:flex; justify-content:space-between; align-items:center; font-size:12px; font-weight:700; margin-bottom:6px;">
+                <span>🔥 직관 매너 온도</span>
+                <span style="display:flex; align-items:center; gap:6px;">
+                  <strong style="font-size:14px; color:${lvInfo.color};">${temp.toFixed(1)}°C</strong>
+                  <span class="plan-pill" style="background:${lvInfo.color}; color:#fff; padding:2px 8px;">${lvInfo.lv}</span>
+                </span>
+              </div>
+              <div style="height:8px; background:var(--line); border-radius:999px; overflow:hidden;">
+                <div style="width:${pct}%; height:100%; background:${lvInfo.color}; border-radius:999px;"></div>
+              </div>
+              <div style="font-size:11px; color:var(--muted); margin-top:6px;">
+                거래 후기 작성(+3°C) · 클린 거래완료(+5°C)로 등급 업!<br>
+                외야석(0°) → 내야석(20°) → 테이블석(40°) → 프리미엄석(60°) → 스카이박스(80°~100°)
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>🎨 10개 구단 색상 테마 (눌러서 바로 변경!)</label>
+            <div style="display:flex; flex-wrap:wrap; gap:6px;" id="themeChips">
+              ${Object.entries(TEAM_THEMES).map(([t, col]) => `
+                <button type="button" class="cat-btn ${activeTheme === t ? 'active' : ''}" data-theme="${t}" style="border-color:${col.turf}; ${activeTheme === t ? `background:${col.turf}; color:#fff;` : `color:${col.turf};`}">
+                  ● ${t.replace(' (야구장 잔디)', '')}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          ${isBiz ? `
+            <button class="primary-btn" id="openBizDashBtn" style="background:var(--navy); margin-bottom:8px;">
+              🏪 사업자 파트너 센터 열기 (상품·정산)
+            </button>
+          ` : ''}
+
+          <button class="primary-btn" id="logoutBtn" style="background:#556159;">로그아웃</button>
+        `);
+
+        document.querySelectorAll('#themeChips button').forEach(btn => {
+          btn.onclick = () => {
+            const tName = btn.dataset.theme;
+            applyTheme(tName);
+            if (currentUser) {
+              currentUser.team = tName === '기본 (야구장 잔디)' ? currentUser.team : tName;
+              localStorage.setItem('dugout_user_v1', JSON.stringify(currentUser));
+            }
+            renderAuth();
+            showToast(`🎨 '${tName}' 테마가 적용됐어요!`);
+          };
+        });
+        const bizBtn = document.getElementById('openBizDashBtn');
+        if (bizBtn) bizBtn.onclick = openBusinessDashboard;
+
+        document.getElementById('logoutBtn').onclick = () => {
+          currentUser = null;
+          localStorage.removeItem('dugout_user_v1');
+          syncAuthBtn();
+          document.getElementById('sheetBackdrop').classList.remove('open');
+          showToast('로그아웃됐어요.');
+        };
+        return;
+      }
+
+      openSheet(`
+        <div class="sheet-top">
+          <h2 class="sheet-title">${authTab === 'login' ? '🔐 로그인' : '✨ 회원가입'}</h2>
+          <button class="close-btn" id="closeSheetBtn">✕</button>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:12px;">
+          <button class="mode-tab ${authTab === 'login' ? 'active' : ''}" id="swLogin">로그인</button>
+          <button class="mode-tab ${authTab === 'signup' ? 'active' : ''}" id="swSignup">회원가입</button>
+        </div>
+        ${authTab === 'login' ? `
+          <button class="primary-btn" id="kakaoBtn" style="background:#FEE500; color:#191919; margin-bottom:8px;">💬 카카오로 3초 만에 시작하기</button>
+          <button class="primary-btn" id="naverBtn" style="background:#03C75A; color:#fff; margin-bottom:14px;">N 네이버로 시작하기</button>
+          <div style="border-top:1px solid var(--line); padding-top:12px;">
+            <div class="field"><label>아이디 또는 휴대폰 번호</label><input id="aId" placeholder="010-0000-0000"></div>
+            <div class="field"><label>비밀번호</label><input id="aPw" type="password" placeholder="비밀번호 입력"></div>
+            <button class="primary-btn" id="aSubmit">로그인하기</button>
+          </div>
+        ` : `
+          <div class="field">
+            <label>회원 유형 선택 (화면이 달라져요!)</label>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+              <label class="check-row"><input type="radio" name="accType" value="personal" checked><span>🙋 개인 팬</span></label>
+              <label class="check-row"><input type="radio" name="accType" value="business"><span>🏪 사업자</span></label>
+            </div>
+          </div>
+          <div id="personalFields">
+            <div class="field"><label>닉네임</label><input id="aName" placeholder="예: 청주직관요정"></div>
+            <div class="field">
+              <label>응원 구단 (앱 테마로 자동 적용!)</label>
+              <select id="aTeam">
+                ${Object.keys(TEAM_THEMES).map(t => `<option value="${t}">${t}</option>`).join('')}
+              </select>
+            </div>
+            <div class="field"><label>휴대폰 번호 (본인인증 · 암표상 차단)</label><input id="aPhone" placeholder="010-0000-0000"></div>
+          </div>
+          <div id="bizFields" style="display:none;">
+            <div class="field"><label>상호 / 업체명</label><input id="bName" placeholder="예: 잠실굿즈공방"></div>
+            <div class="field"><label>사업자등록번호</label><input id="bNum" placeholder="000-00-00000"></div>
+            <div class="field">
+              <label>파트너 업종</label>
+              <select id="bKind">
+                <option value="굿즈 제작업체">🎨 굿즈 제작업체</option>
+                <option value="소품 판매샵">🛒 굿즈 소품샵</option>
+                <option value="원정 숙소/모텔">🏨 원정팬 제휴 숙소</option>
+              </select>
+            </div>
+          </div>
+          <button class="primary-btn" id="aSubmit">가입 완료하고 전용 페이지 열기</button>
+        `}
+      `);
+
+      document.getElementById('swLogin').onclick = () => { authTab = 'login'; renderAuth(); };
+      document.getElementById('swSignup').onclick = () => { authTab = 'signup'; renderAuth(); };
+
+      if (authTab === 'login') {
+        const quickLogin = (provider) => {
+          currentUser = { name: '소율', phone: '010-9519-****', team: activeTheme, temp: 37.2, accountType: 'personal', provider };
+          localStorage.setItem('dugout_user_v1', JSON.stringify(currentUser));
+          syncAuthBtn();
+          renderAuth();
+          showToast(`${provider} 계정으로 로그인됐어요!`);
+        };
+        document.getElementById('kakaoBtn').onclick = () => quickLogin('카카오');
+        document.getElementById('naverBtn').onclick = () => quickLogin('네이버');
+        document.getElementById('aSubmit').onclick = () => {
+          currentUser = { name: '소율', phone: document.getElementById('aId').value.trim() || '010-9519-****', team: activeTheme, temp: 37.2, accountType: 'personal' };
+          localStorage.setItem('dugout_user_v1', JSON.stringify(currentUser));
+          syncAuthBtn();
+          renderAuth();
+          showToast('소율님 환영해요!');
+        };
+      } else {
+        document.querySelectorAll('input[name="accType"]').forEach(r => {
+          r.onchange = () => {
+            const isBiz = r.value === 'business';
+            document.getElementById('personalFields').style.display = isBiz ? 'none' : 'block';
+            document.getElementById('bizFields').style.display = isBiz ? 'block' : 'none';
+          };
+        });
+        document.getElementById('aSubmit').onclick = () => {
+          const isBiz = document.querySelector('input[name="accType"]:checked').value === 'business';
+          if (isBiz) {
+            const bName = document.getElementById('bName').value.trim() || '신규 파트너샵';
+            const bNum = document.getElementById('bNum').value.trim() || '123-45-67890';
+            const bKind = document.getElementById('bKind').value;
+            currentUser = { name: bName, bizNum: bNum, bizKind: bKind, temp: 38.0, accountType: 'business' };
+            localStorage.setItem('dugout_user_v1', JSON.stringify(currentUser));
+            syncAuthBtn();
+            openBusinessDashboard();
+            showToast(`🏪 사업자 파트너 '${bName}' 가입 완료!`);
+          } else {
+            const name = document.getElementById('aName').value.trim() || '청주직관요정';
+            const team = document.getElementById('aTeam').value;
+            const phone = document.getElementById('aPhone').value.trim() || '010-9519-****';
+            applyTheme(team);
+            currentUser = { name, team, phone, temp: 10.0, accountType: 'personal' };
+            localStorage.setItem('dugout_user_v1', JSON.stringify(currentUser));
+            syncAuthBtn();
+            renderAuth();
+            showToast(`⚾ ${name}님 가입 완료! 구단 테마가 적용됐어요.`);
+          }
+        };
+      }
+    }
+    renderAuth();
+  }
+
+  function openBusinessDashboard() {
+    openSheet(`
+      <div class="sheet-top">
+        <h2 class="sheet-title">🏪 사업자 파트너 센터</h2>
+        <button class="close-btn" id="closeSheetBtn">✕</button>
+      </div>
+      <div class="detail-box" style="border-color:var(--navy); background:rgba(28,61,110,0.06);">
+        <div style="font-size:15px; font-weight:800;">${currentUser.name} (${currentUser.bizKind || '파트너'})</div>
+        <div style="font-size:12px; color:var(--muted); margin-top:4px;">사업자번호 ${currentUser.bizNum || '인증됨'} · 정산 계좌 연동 대기</div>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:12px;">
+        <div class="detail-box" style="margin:0; text-align:center;">
+          <div style="font-size:11px; color:var(--muted);">이번 달 예상 매출</div>
+          <div style="font-size:18px; font-weight:800; color:var(--navy); margin-top:4px;">1,240,000원</div>
+        </div>
+        <div class="detail-box" style="margin:0; text-align:center;">
+          <div style="font-size:11px; color:var(--muted);">플랫폼 수수료 (12%)</div>
+          <div style="font-size:18px; font-weight:800; color:var(--stitch); margin-top:4px;">148,800원</div>
+        </div>
+      </div>
+      <button class="primary-btn" id="bizAddSellerBtn" style="margin-bottom:8px;">+ 내 업체/상품 마켓에 바로 등록하기</button>
+      <button class="primary-btn" id="bizBackProfileBtn" style="background:#556159;">내 계정 설정으로 돌아가기</button>
+    `);
+    document.getElementById('bizAddSellerBtn').onclick = openApplySheet;
+    document.getElementById('bizBackProfileBtn').onclick = () => openAuthSheet('login');
+  }
+
+  function renderComm() {
+    const isStay = mode === 'stay';
+    document.getElementById('commBanner').innerHTML = isStay ? `
+      <div>
+        <strong>🏨 원정객실 · 숙소 사장님 제휴관</strong>
+        <span><b>사업자(숙소 사장님)만</b> 객실을 올릴 수 있어요! 원정팬은 구장별 특가 확인 &amp; 예약 가능</span>
+      </div>
+    ` : `
+      <div>
+        <strong>🍜 구장맛집 · 직관러 커뮤니티</strong>
+        <span>팬들이 직접 추천하는 구장 근처 단골 맛집! 후기 올리면 매너온도가 올라가요 🔥</span>
+      </div>
+    `;
+    const fEl = document.getElementById('commFilterRow');
+    fEl.innerHTML = COMM_STADIUMS.map(s => `
+      <button class="cat-btn ${commStadium === s ? 'active' : ''}" data-st="${s}">${s}</button>
+    `).join('');
+    fEl.querySelectorAll('.cat-btn').forEach(btn => {
+      btn.onclick = () => { commStadium = btn.dataset.st; renderComm(); };
+    });
+
+    const targetKind = isStay ? 'stay' : 'food';
+    const all = [...customComm, ...SEED_COMM].filter(c =>
+      c.kind === targetKind && (commStadium === '전체 구장' || c.stadium === commStadium)
+    );
+    document.getElementById('commList').innerHTML = all.map(c => `
+      <div class="maker-card">
+        <div class="maker-head">
+          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+            <span class="type-pill" style="background:${isStay ? 'var(--navy)' : 'var(--stitch)'}">${c.badge}</span>
+            <h3 class="maker-name">${c.title}</h3>
+          </div>
+          <span class="plan-pill">${c.price}</span>
+        </div>
+        <div style="font-size:12px; color:var(--safe); font-weight:700; margin-bottom:4px;">📍 ${c.stadium} · ${c.distance} · ${isStay ? '제휴 사장님' : '작성자'} ${c.author}${!isStay ? ` (🔥 ${c.temp})` : ''}</div>
+        <p class="maker-desc">${c.desc}</p>
+        ${isStay ? `
+          <button class="primary-btn" style="margin-top:8px; min-height:40px; background:var(--navy); font-size:13px;" onclick="showToast('원정팬 특가 객실 예약 창이 열려요!')">
+            🏨 원정팬 특가 객실 예약하기
+          </button>
+        ` : ''}
+        ${isMine(c) ? `
+          <div style="display:flex; gap:6px; margin-top:8px;">
+            <button class="cat-btn" style="flex:1;" onclick="openEditComm('${c.id}')">✏️ 수정</button>
+            <button class="cat-btn" style="flex:1; color:var(--stitch);" onclick="deleteComm('${c.id}')">🗑️ 삭제</button>
+          </div>
+        ` : ''}
+      </div>
+    `).join('');
+  }
+
+  window.openEditComm = (id) => {
+    const c = customComm.find(x => x.id === id);
+    if (c) openCommPostSheet(c);
+  };
+
+  window.deleteComm = (id) => {
+    customComm = customComm.filter(x => x.id !== id);
+    localStorage.setItem('dugout_comm_v1', JSON.stringify(customComm));
+    renderComm();
+    showToast('추천 글이 삭제됐어요.');
+  };
+
+  function openStayPostSheet() {
+    if (!currentUser || currentUser.accountType !== 'business') {
+      openSheet(`
+        <div class="sheet-top">
+          <h2 class="sheet-title">🏨 원정객실 등록 안내</h2>
+          <button class="close-btn" id="closeSheetBtn">✕</button>
+        </div>
+        <div class="detail-box" style="border-color:var(--navy); background:rgba(28,61,110,0.06);">
+          <strong style="color:var(--navy);">숙소 사장님(사업자) 전용 기능이에요!</strong>
+          <p style="font-size:13px; margin:8px 0 0; color:var(--ink);">
+            원정객실은 무분별한 광고를 막기 위해 <b>사업자 인증을 마친 숙소 사장님</b>만 올릴 수 있어요.
+          </p>
+        </div>
+        <button class="primary-btn" id="goBizSignupBtn" style="background:var(--navy);">🏪 사업자로 가입·전환하고 객실 올리기</button>
+      `);
+      document.getElementById('goBizSignupBtn').onclick = () => openAuthSheet('signup');
+      return;
+    }
+
+    openSheet(`
+      <div class="sheet-top">
+        <h2 class="sheet-title">🏨 원정객실 등록 (사장님 전용)</h2>
+        <button class="close-btn" id="closeSheetBtn">✕</button>
+      </div>
+      <div class="field"><label>구장 선택</label><select id="cStadium">${COMM_STADIUMS.filter(x => x !== '전체 구장').map(s => `<option value="${s}">${s}</option>`).join('')}</select></div>
+      <div class="field"><label>숙소명 / 객실명</label><input id="cTitle" placeholder="예: 잠실새내 3분 · 원정팬 디럭스"></div>
+      <div class="field"><label>1박 원정 특가</label><input id="cPrice" placeholder="예: 1박 68,000원~"></div>
+      <div class="field"><label>구장까지 거리</label><input id="cDist" placeholder="예: 구장 도보 10분"></div>
+      <div class="field"><label>사장님 안내 / 혜택</label><textarea id="cDesc" rows="2" placeholder="예: 체크아웃 후 짐 보관 무료, 유니폼 인증 시 얼리체크인!"></textarea></div>
+      <button class="primary-btn" id="submitStayBtn" style="background:var(--navy);">원정객실 등록하기</button>
+    `);
+    document.getElementById('submitStayBtn').onclick = () => {
+      const title = document.getElementById('cTitle').value.trim();
+      if (!title) { showToast('숙소명을 입력해 주세요!'); return; }
+      customComm.unshift({
+        id: 'cm_' + Date.now(), kind: 'stay',
+        stadium: document.getElementById('cStadium').value,
+        title,
+        price: document.getElementById('cPrice').value.trim() || '1박 특가 문의',
+        distance: document.getElementById('cDist').value.trim() || '구장 인근',
+        author: currentUser.name, temp: '사업자',
+        desc: document.getElementById('cDesc').value.trim() || '원정팬 환영합니다!',
+        badge: '🏨 제휴 숙소'
+      });
+      localStorage.setItem('dugout_comm_v1', JSON.stringify(customComm));
+      document.getElementById('sheetBackdrop').classList.remove('open');
+      renderComm();
+      showToast('🏨 원정객실이 등록됐어요!');
+    };
+  }
+
+  function openCommPostSheet(editing = null) {
+    const isEdit = !!(editing && editing.id);
+    openSheet(`
+      <div class="sheet-top">
+        <h2 class="sheet-title">${isEdit ? '✏️ 구장 맛집 수정하기' : '🍜 구장 맛집 추천하기'}</h2>
+        <button class="close-btn" id="closeSheetBtn">✕</button>
+      </div>
+      <div class="field">
+        <label>구장 선택</label>
+        <select id="cStadium">
+          ${COMM_STADIUMS.filter(x => x !== '전체 구장').map(s => `<option value="${s}" ${isEdit && editing.stadium === s ? 'selected' : ''}>${s}</option>`).join('')}
+        </select>
+      </div>
+      <div class="field"><label>맛집 / 카페 이름</label><input id="cTitle" value="${isEdit ? editing.title : ''}" placeholder="예: 신천 30년 전통 김치찌개"></div>
+      <div class="field"><label>가격대 (1인 기준)</label><input id="cPrice" value="${isEdit ? editing.price : ''}" placeholder="예: 10,000원~"></div>
+      <div class="field"><label>구장에서 거리</label><input id="cDist" value="${isEdit ? editing.distance : ''}" placeholder="예: 구장 도보 10분"></div>
+      <div class="field"><label>직관러 추천 한마디</label><textarea id="cDesc" rows="2" placeholder="예: 포장해서 구장 들어가기 딱 좋아요!">${isEdit ? editing.desc : ''}</textarea></div>
+      <button class="primary-btn" id="submitCommBtn">${isEdit ? '수정 완료하기' : '맛집 추천 올리기'}</button>
+    `);
+    document.getElementById('submitCommBtn').onclick = () => {
+      const stadium = document.getElementById('cStadium').value;
+      const title = document.getElementById('cTitle').value.trim();
+      if (!title) { showToast('맛집 이름을 입력해 주세요!'); return; }
+      const price = document.getElementById('cPrice').value.trim() || '가격 문의';
+      const distance = document.getElementById('cDist').value.trim() || '구장 인근';
+      const desc = document.getElementById('cDesc').value.trim() || '야구팬 강추 맛집!';
+      if (isEdit) {
+        Object.assign(editing, { stadium, title, price, distance, desc });
+        localStorage.setItem('dugout_comm_v1', JSON.stringify(customComm));
+        document.getElementById('sheetBackdrop').classList.remove('open');
+        renderComm();
+        showToast('맛집 글이 수정됐어요!');
+        return;
+      }
+      customComm.unshift({
+        id: 'cm_' + Date.now(),
+        kind: 'food', stadium, title, price, distance,
+        author: currentUser ? currentUser.name : '소율님',
+        isMine: true,
+        temp: currentUser ? (currentUser.temp ?? 10.0).toFixed(1) + '°C' : '10.0°C',
+        desc,
+        badge: '🍜 구장 맛집'
+      });
+      localStorage.setItem('dugout_comm_v1', JSON.stringify(customComm));
+      document.getElementById('sheetBackdrop').classList.remove('open');
+      renderComm();
+      if (!bumpTemp(3.0, '맛집 후기 등록')) {
+        showToast('맛집 추천이 등록됐어요! (로그인하면 매너온도가 올라가요)');
+      }
+    };
+  }
+
+  window.banSeller = (sellerName) => {
+    if (!bannedSellers.includes(sellerName)) bannedSellers.push(sellerName);
+    localStorage.setItem('dugout_banned_v1', JSON.stringify(bannedSellers));
+    document.getElementById('sheetBackdrop').classList.remove('open');
+    renderItems();
+    showToast(`⛔ '${sellerName}' 계정이 영구 정지되고 티켓이 숨겨졌어요!`);
+  };
+
+  function openTicketPostSheet() {
+    const seats = Object.keys(TICKET_RETAIL_DB);
+    openSheet(`
+      <div class="sheet-top">
+        <h2 class="sheet-title">🎫 정가이하 티켓 양도 올리기</h2>
+        <button class="close-btn" id="closeSheetBtn">✕</button>
+      </div>
+      <p style="font-size:12px; color:var(--muted); margin:0 0 10px;">
+        암표(정가 초과) 판매는 절대 불가하며, <b>구장 좌석 정가 이하</b>로만 양도할 수 있어요!
+      </p>
+      <div class="field">
+        <label>구장</label>
+        <input id="tStadium" placeholder="예: 잠실야구장">
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <div class="field">
+          <label>경기 날짜</label>
+          <input id="tGameDate" type="date" value="2027-04-03">
+        </div>
+        <div class="field">
+          <label>경기 시작 시간</label>
+          <input id="tGameTime" type="time" value="18:30">
+        </div>
+      </div>
+      <div class="field">
+        <label>경기 일정 구분</label>
+        <select id="tDayType">
+          <option value="평일 경기">평일 경기</option>
+          <option value="주말 경기">주말 경기</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>좌석 등급</label>
+        <select id="tSeat">${seats.map(s => `<option value="${s}">${s}</option>`).join('')}</select>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px;">
+        <div class="field">
+          <label>구역(블록)</label>
+          <input id="tBlock" placeholder="예: 209블록">
+        </div>
+        <div class="field">
+          <label>몇 열</label>
+          <input id="tRow" placeholder="예: 11열">
+        </div>
+        <div class="field">
+          <label>좌석 번호</label>
+          <input id="tNum" placeholder="예: 5~6번">
+        </div>
+      </div>
+      <div class="lookup-box" id="tRetailInfo"></div>
+      <div class="field">
+        <label>매수</label>
+        <select id="tQty">
+          <option value="1">1매</option>
+          <option value="2" selected>2매 (연석)</option>
+          <option value="4">4매</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>1매당 양도 가격 (정가 이하만 입력 가능)</label>
+        <input id="tPrice" type="number" placeholder="예: 20000">
+        <div class="warn-box" id="tScalpWarn"></div>
+      </div>
+      <div class="field">
+        <label class="check-row">
+          <input type="checkbox" id="tAgree" checked>
+          <span>⚠️ 암표 재판매 적발 시 계정 영구 정지 및 암표신고센터·수사기관 자료 제공에 동의합니다</span>
+        </label>
+      </div>
+      <button class="primary-btn" id="submitTicketBtn">무암표 확인 후 양도 올리기</button>
+    `);
+
+    function getTicketMax() {
+      const seat = document.getElementById('tSeat').value;
+      const day = document.getElementById('tDayType').value;
+      return day === '평일 경기' ? TICKET_RETAIL_DB[seat].weekday : TICKET_RETAIL_DB[seat].weekend;
+    }
+
+    function syncTicketRetail() {
+      const max = getTicketMax();
+      document.getElementById('tRetailInfo').innerHTML = `
+        🔍 <b>좌석 공식 정가 조회 결과</b><br>
+        1매당 양도 상한선: <b>${max.toLocaleString()}원</b> (초과 시 등록 차단)
+      `;
+      checkTicketPrice();
+    }
+
+    function checkTicketPrice() {
+      const max = getTicketMax();
+      const val = parseInt(document.getElementById('tPrice').value, 10);
+      const warn = document.getElementById('tScalpWarn');
+      const btn = document.getElementById('submitTicketBtn');
+      if (val && val > max) {
+        warn.style.display = 'block';
+        warn.textContent = `🚫 암표 차단! 이 좌석 정가(${max.toLocaleString()}원) 이하로만 양도할 수 있어요.`;
+        btn.disabled = true;
+      } else {
+        warn.style.display = 'none';
+        btn.disabled = false;
+      }
+    }
+
+    document.getElementById('tSeat').onchange = syncTicketRetail;
+    document.getElementById('tDayType').onchange = syncTicketRetail;
+    document.getElementById('tPrice').oninput = checkTicketPrice;
+    syncTicketRetail();
+
+    document.getElementById('submitTicketBtn').onclick = () => {
+      const stadium = document.getElementById('tStadium').value.trim() || '잠실야구장';
+      const gameDate = document.getElementById('tGameDate').value;
+      const gameTime = document.getElementById('tGameTime').value;
+      const dayType = document.getElementById('tDayType').value;
+      const seat = document.getElementById('tSeat').value;
+      const block = document.getElementById('tBlock').value.trim();
+      const row = document.getElementById('tRow').value.trim();
+      const num = document.getElementById('tNum').value.trim();
+      const qty = parseInt(document.getElementById('tQty').value, 10);
+      const retailEach = getTicketMax();
+      const priceEach = parseInt(document.getElementById('tPrice').value, 10);
+      if (!gameDate || !gameTime || !block || !row || !num) { showToast('경기 날짜·시간·좌석 구역/열/번호를 모두 입력해 주세요!'); return; }
+      if (!priceEach) { showToast('1매당 양도 가격을 입력해 주세요!'); return; }
+      if (!document.getElementById('tAgree').checked) { showToast('암표 재판매 금지 약관에 동의해 주세요!'); return; }
+      if (priceEach > retailEach) { showToast('암표는 등록할 수 없어요!'); return; }
+      customTickets.unshift({
+        id: 'ct_' + Date.now(), dayType, stadium, seat,
+        seatDetail: `${block} ${row} ${num}`,
+        date: `${gameDate} ${gameTime}`,
+        qty, retailEach, priceEach, seller: currentUser ? currentUser.name : '소율님', isMine: true,
+        desc: '암표 없이 정가 이하로 양도합니다. 모바일 티켓 안전결제!'
+      });
+      localStorage.setItem('dugout_tickets_v1', JSON.stringify(customTickets));
+      document.getElementById('sheetBackdrop').classList.remove('open');
+      switchMode('ticket');
+      showToast('무암표 확인 완료! 티켓 양도가 등록됐어요.');
+    };
+  }
+
+  function openUsedPostSheet() {
+    const kinds = Object.keys(RETAIL_DB);
+    openSheet(`
+      <div class="sheet-top">
+        <h2 class="sheet-title">⚾ 야구 중고 물품 올리기</h2>
+        <button class="close-btn" id="closeSheetBtn">✕</button>
+      </div>
+      <p style="font-size:12px; color:var(--muted); margin:0 0 10px;">
+        야구 관련 물품만 등록할 수 있으며, <b>시세 조회 후 정가 이하</b>로만 판매 가능해요!
+      </p>
+      <div class="field">
+        <label>야구 물품 품목 (비야구 물품 등록 불가)</label>
+        <select id="uKind">${kinds.map(k => `<option value="${k}">${k}</option>`).join('')}</select>
+      </div>
+      <div class="lookup-box" id="retailInfo"></div>
+      <div class="field">
+        <label>상품명</label>
+        <input id="uTitle" placeholder="예: 레플리카 유니폼 95사이즈">
+      </div>
+      <div class="field">
+        <label>판매 가격 (정가 이하만 입력 가능)</label>
+        <input id="uPrice" type="number" placeholder="예: 65000">
+        <div class="warn-box" id="scalpWarn"></div>
+      </div>
+      <div class="field">
+        <label>내 동네</label>
+        <select id="uDong">${DONGS.map(d => `<option value="${d}" ${d === myDong ? 'selected' : ''}>${d}</option>`).join('')}</select>
+      </div>
+      <div class="field">
+        <label>거래 방식 선택</label>
+        <label class="check-row" style="margin-bottom:6px;">
+          <input type="checkbox" id="uLocal" checked>
+          <span>📍 우리동네 직거래 (내 동네 사람에게만 보임)</span>
+        </label>
+        <label class="check-row">
+          <input type="checkbox" id="uSafe">
+          <span>📦 전국 택배 안전거래 (전국 노출 · 안전결제 5%)</span>
+        </label>
+      </div>
+      <button class="primary-btn" id="submitUsedBtn">정가 이하 확인 후 등록하기</button>
+    `);
+
+    function syncRetail() {
+      const kind = document.getElementById('uKind').value;
+      const info = RETAIL_DB[kind];
+      document.getElementById('retailInfo').innerHTML = `
+        🔍 <b>자동 시세 조회 결과</b><br>
+        공식 정가 상한선: <b>${info.price.toLocaleString()}원</b> · 최근 중고 평균 시세: ${info.avg.toLocaleString()}원
+      `;
+      checkPrice();
+    }
+
+    function checkPrice() {
+      const kind = document.getElementById('uKind').value;
+      const maxPrice = RETAIL_DB[kind].price;
+      const val = parseInt(document.getElementById('uPrice').value, 10);
+      const warn = document.getElementById('scalpWarn');
+      const btn = document.getElementById('submitUsedBtn');
+      if (val && val > maxPrice) {
+        warn.style.display = 'block';
+        warn.textContent = `🚫 플미 거래 차단! ${kind} 정가(${maxPrice.toLocaleString()}원) 이하로만 판매할 수 있어요.`;
+        btn.disabled = true;
+      } else {
+        warn.style.display = 'none';
+        btn.disabled = false;
+      }
+    }
+
+    document.getElementById('uKind').onchange = syncRetail;
+    document.getElementById('uPrice').oninput = checkPrice;
+    syncRetail();
+
+    document.getElementById('submitUsedBtn').onclick = () => {
+      const kind = document.getElementById('uKind').value;
+      const retailPrice = RETAIL_DB[kind].price;
+      const title = document.getElementById('uTitle').value.trim();
+      const price = parseInt(document.getElementById('uPrice').value, 10);
+      const dong = document.getElementById('uDong').value;
+      const localMeet = document.getElementById('uLocal').checked;
+      const safeParcel = document.getElementById('uSafe').checked;
+      if (!title || !price) { showToast('상품명과 가격을 입력해 주세요!'); return; }
+      if (price > retailPrice) { showToast('정가 초과 상품은 등록할 수 없어요!'); return; }
+      if (!localMeet && !safeParcel) { showToast('직거래 또는 안전거래 중 하나는 선택해 주세요!'); return; }
+      customUsed.unshift({
+        id: 'cu_' + Date.now(), dong, kind, retailPrice, title, price, localMeet, safeParcel,
+        seller: currentUser ? currentUser.name : '소율님', isMine: true, desc: `정가 ${retailPrice.toLocaleString()}원 이하 클린 야구 중고거래 물품입니다.`
+      });
+      localStorage.setItem('dugout_used_v2', JSON.stringify(customUsed));
+      myDong = dong;
+      localStorage.setItem('dugout_dong', myDong);
+      document.getElementById('sheetBackdrop').classList.remove('open');
+      switchMode('used');
+      showToast(safeParcel ? '정가이하 확인 완료! 전국 안전거래로 등록됐어요.' : `${dong} 직거래로 등록됐어요!`);
+    };
+  }
+
+  function openApplySheet() {
+    openSheet(`
+      <div class="sheet-top">
+        <h2 class="sheet-title">🏭 입점 신청하기</h2>
+        <button class="close-btn" id="closeSheetBtn">✕</button>
+      </div>
+      <div class="field">
+        <label>입점 구분</label>
+        <select id="sType">
+          <option value="custom">🎨 제작업체 (슬로건·부적·부채 주문제작)</option>
+          <option value="props">🛒 소품 판매 (굿즈존 행거·타공판·키링)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>업체 / 샵 이름</label>
+        <input id="sName" placeholder="예: 잠실굿즈공방">
+      </div>
+      <div class="field">
+        <label>주력 품목</label>
+        <input id="sItem" placeholder="예: 슬로건, 굿즈존 행거">
+      </div>
+      <div class="field">
+        <label>희망 입점 모델</label>
+        <select id="sPlan">
+          <option value="월 입점 3만 원">월 입점비 3만 원 (링크 연결형)</option>
+          <option value="수수료 12%">판매 수수료 12% (결제 연동형)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>한 줄 소개</label>
+        <textarea id="sDesc" rows="2" placeholder="예: 소량 1개부터 당일 제작 가능!"></textarea>
+      </div>
+      <button class="primary-btn" id="submitSellerBtn">입점 등록하기</button>
+    `);
+
+    document.getElementById('submitSellerBtn').onclick = () => {
+      const name = document.getElementById('sName').value.trim();
+      if (!name) { showToast('업체 이름을 입력해 주세요!'); return; }
+      const type = document.getElementById('sType').value;
+      const item = document.getElementById('sItem').value.trim() || (type === 'custom' ? '주문제작 굿즈' : '굿즈존 소품');
+      const plan = document.getElementById('sPlan').value;
+      const desc = document.getElementById('sDesc').value.trim() || '야구 팬들을 위한 굿즈 파트너';
+      customSellers.push({ id: 'cs_' + Date.now(), type, name, items: item.split(',').map(x => x.trim()), plan, desc });
+      localStorage.setItem('dugout_sellers_v2', JSON.stringify(customSellers));
+      document.getElementById('sheetBackdrop').classList.remove('open');
+      renderSellers();
+      updateSummary();
+      switchMode('sellers');
+      showToast(`${name} 입점이 등록됐어요!`);
+    };
+  }
+
+  function switchMode(next) {
+    mode = next;
+    ['tabCustom', 'tabProps', 'tabUsed', 'tabTicket', 'tabStay', 'tabFood'].forEach(id => document.getElementById(id).classList.remove('active'));
+    if (next === 'custom') document.getElementById('tabCustom').classList.add('active');
+    if (next === 'props') document.getElementById('tabProps').classList.add('active');
+    if (next === 'used') document.getElementById('tabUsed').classList.add('active');
+    if (next === 'ticket') document.getElementById('tabTicket').classList.add('active');
+    if (next === 'stay') document.getElementById('tabStay').classList.add('active');
+    if (next === 'food') document.getElementById('tabFood').classList.add('active');
+
+    const actionBtn = document.getElementById('openActionBtn');
+    if (next === 'used') {
+      actionBtn.style.display = 'inline-flex';
+      actionBtn.textContent = '+ 중고 등록';
+      actionBtn.onclick = () => openUsedPostSheet();
+    } else if (next === 'ticket') {
+      actionBtn.style.display = 'inline-flex';
+      actionBtn.textContent = '+ 양도 등록';
+      actionBtn.onclick = () => openTicketPostSheet();
+    } else if (next === 'stay') {
+      actionBtn.style.display = 'inline-flex';
+      actionBtn.textContent = '+ 객실 등록(사장님)';
+      actionBtn.onclick = openStayPostSheet;
+    } else if (next === 'food') {
+      actionBtn.style.display = 'inline-flex';
+      actionBtn.textContent = '+ 맛집 등록';
+      actionBtn.onclick = () => openCommPostSheet();
+    } else {
+      actionBtn.style.display = 'none';
+    }
+
+    const isComm = next === 'stay' || next === 'food';
+    document.getElementById('itemsView').style.display = isComm ? 'none' : 'block';
+    document.getElementById('commView').style.display = isComm ? 'block' : 'none';
+
+    if (isComm) {
+      renderComm();
+    } else {
+      selectedCat = next === 'used' ? USED_FILTERS[0] : (next === 'ticket' ? TICKET_FILTERS[0] : '전체');
+      renderBanner();
+      renderCats();
+      renderItems();
+    }
+  }
+
+  function openDrawer() {
+    const menus = [
+      { id: 'custom', icon: '🎨', title: '제작업체', sub: '슬로건 · 승리부적 · 부채 주문제작' },
+      { id: 'props', icon: '🛒', title: '소품판매', sub: '굿즈존 행거 · 타공판 · 키링' },
+      { id: 'used', icon: '♻️', title: '중고거래', sub: '구단·품목별 정가이하 직거래 & 안전결제' },
+      { id: 'ticket', icon: '🎫', title: '티켓양도', sub: '무암표 정가이하 양도 (수수료 1,000원)' },
+      { id: 'stay', icon: '🏨', title: '원정객실', sub: '구장 근처 원정팬 특가 모텔·호텔' },
+      { id: 'food', icon: '🍜', title: '구장맛집', sub: '직관러들이 추천하는 구장 근처 맛집' }
+    ];
+    const lv = currentUser ? getLevelInfo(currentUser.temp ?? 10.0) : null;
+    document.getElementById('drawerPanel').innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px solid var(--line);">
+        <strong style="font-size:16px;">⚾ 직관의 모든것 메뉴</strong>
+        <button class="close-btn" id="closeDrawerBtn">✕</button>
+      </div>
+      <div class="detail-box" style="margin:0; cursor:pointer;" id="drawerProfileBox">
+        ${currentUser ? `
+          <div style="font-size:14px; font-weight:800;">${currentUser.name}님 <span style="color:${lv.color}; font-size:12px;">${lv.lv}</span></div>
+          <div style="font-size:11px; color:var(--muted); margin-top:3px;">🔥 ${(currentUser.temp ?? 10.0).toFixed(1)}°C · ${activeTheme}</div>
+        ` : `
+          <div style="font-size:13px; font-weight:800;">👤 로그인 / 회원가입</div>
+          <div style="font-size:11px; color:var(--muted); margin-top:2px;">내 구단 색상 테마 &amp; 좌석 등급 관리</div>
+        `}
+      </div>
+      <div style="display:flex; flex-direction:column; gap:7px;">
+        ${menus.map(m => `
+          <button class="drawer-item ${mode === m.id ? 'active' : ''}" data-dmode="${m.id}">
+            <span style="font-size:20px;">${m.icon}</span>
+            <div>
+              <div class="drawer-item-title">${m.title}</div>
+              <div class="drawer-item-sub">${m.sub}</div>
+            </div>
+          </button>
+        `).join('')}
+      </div>
+    `;
+    document.getElementById('drawerBackdrop').classList.add('open');
+    document.getElementById('closeDrawerBtn').onclick = () => document.getElementById('drawerBackdrop').classList.remove('open');
+    document.getElementById('drawerProfileBox').onclick = () => {
+      document.getElementById('drawerBackdrop').classList.remove('open');
+      openAuthSheet('login');
+    };
+    document.querySelectorAll('[data-dmode]').forEach(btn => {
+      btn.onclick = () => {
+        document.getElementById('drawerBackdrop').classList.remove('open');
+        switchMode(btn.dataset.dmode);
+      };
+    });
+  }
+
+  document.getElementById('openDrawerBtn').onclick = openDrawer;
+  document.getElementById('drawerBackdrop').onclick = (e) => {
+    if (e.target.id === 'drawerBackdrop') e.target.classList.remove('open');
+  };
+  document.getElementById('tabCustom').onclick = () => switchMode('custom');
+  document.getElementById('tabProps').onclick = () => switchMode('props');
+  document.getElementById('tabUsed').onclick = () => switchMode('used');
+  document.getElementById('tabTicket').onclick = () => switchMode('ticket');
+  document.getElementById('tabStay').onclick = () => switchMode('stay');
+  document.getElementById('tabFood').onclick = () => switchMode('food');
+  document.getElementById('openAuthBtn').onclick = () => openAuthSheet('login');
+  document.getElementById('openActionBtn').onclick = openApplySheet;
+  document.getElementById('sheetBackdrop').onclick = (e) => {
+    if (e.target.id === 'sheetBackdrop') e.target.classList.remove('open');
+  };
+
+  applyTheme(activeTheme);
+  syncAuthBtn();
+  renderBanner();
+  renderCats();
+  renderItems();
+  renderSellers();
+  updateSummary();
+</script>
+</body>
+</html>
