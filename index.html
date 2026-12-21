@@ -826,6 +826,63 @@
   let usedTeam = '전체 구단';
   let usedKind = '전체 품목';
 
+  const SB_URL = 'https://fksvprxflibnzforfnag.supabase.co';
+  const SB_KEY = 'sb_publishable_EKx4Y0605xvZoW1fcQZquw_0qMG2E7h';
+
+  async function sbFetch(path, opts = {}) {
+    try {
+      const res = await fetch(`${SB_URL}/rest/v1/${path}`, {
+        ...opts,
+        headers: {
+          'apikey': SB_KEY,
+          'Content-Type': 'application/json',
+          'Prefer': 'return=representation',
+          ...(opts.headers || {})
+        }
+      });
+      if (!res.ok) return null;
+      return await res.json();
+    } catch {
+      return null;
+    }
+  }
+
+  async function loadRemoteData() {
+    const [uRows, tRows, cRows] = await Promise.all([
+      sbFetch('used_items?select=*&order=created_at.desc'),
+      sbFetch('tickets?select=*&order=created_at.desc'),
+      sbFetch('comm_posts?select=*&order=created_at.desc')
+    ]);
+    if (Array.isArray(uRows)) {
+      customUsed = uRows.map(r => ({
+        id: r.id, dong: r.dong, team: r.team || '공용', kind: r.kind,
+        retailPrice: r.retail_price, title: r.title, price: r.price,
+        localMeet: r.local_meet, safeParcel: r.safe_parcel,
+        seller: r.seller, desc: r.description
+      }));
+      localStorage.setItem('dugout_used_v2', JSON.stringify(customUsed));
+    }
+    if (Array.isArray(tRows)) {
+      customTickets = tRows.map(r => ({
+        id: r.id, dayType: r.day_type, stadium: r.stadium, seat: r.seat,
+        seatDetail: r.seat_detail, date: r.game_date, qty: r.qty,
+        retailEach: r.retail_each, priceEach: r.price_each,
+        seller: r.seller, desc: r.description
+      }));
+      localStorage.setItem('dugout_tickets_v2', JSON.stringify(customTickets));
+    }
+    if (Array.isArray(cRows)) {
+      customComm = cRows.map(r => ({
+        id: r.id, kind: r.kind, stadium: r.stadium, title: r.title,
+        price: r.price, distance: r.distance, author: r.author,
+        temp: r.temp, desc: r.description, badge: r.badge
+      }));
+      localStorage.setItem('dugout_comm_v1', JSON.stringify(customComm));
+    }
+    if (mode === 'stay' || mode === 'food') renderComm();
+    else renderItems();
+  }
+
   function applyTheme(themeName) {
     const t = TEAM_THEMES[themeName] || TEAM_THEMES['기본 (야구장 잔디)'];
     activeTheme = themeName;
@@ -1251,6 +1308,7 @@
     if (duBtn) duBtn.onclick = () => {
       customUsed = customUsed.filter(x => x.id !== u.id);
       localStorage.setItem('dugout_used_v2', JSON.stringify(customUsed));
+      sbFetch(`used_items?id=eq.${encodeURIComponent(u.id)}`, { method: 'DELETE' });
       document.getElementById('sheetBackdrop').classList.remove('open');
       renderItems();
       showToast('중고 글이 삭제됐어요.');
@@ -1378,6 +1436,7 @@
     if (dtBtn) dtBtn.onclick = () => {
       customTickets = customTickets.filter(x => x.id !== t.id);
       localStorage.setItem('dugout_tickets_v2', JSON.stringify(customTickets));
+      sbFetch(`tickets?id=eq.${encodeURIComponent(t.id)}`, { method: 'DELETE' });
       document.getElementById('sheetBackdrop').classList.remove('open');
       renderItems();
       showToast('티켓 양도 글이 삭제됐어요.');
@@ -1614,6 +1673,7 @@
             const bKind = document.getElementById('bKind').value;
             currentUser = { name: bName, bizNum: bNum, bizKind: bKind, temp: 38.0, accountType: 'business' };
             localStorage.setItem('dugout_user_v1', JSON.stringify(currentUser));
+            sbFetch('profiles', { method: 'POST', body: JSON.stringify({ id: 'u_' + Date.now(), name: bName, account_type: 'business', biz_num: bNum, biz_kind: bKind, temp: 38.0 }) });
             syncAuthBtn();
             openBusinessDashboard();
             showToast(`🏪 사업자 파트너 '${bName}' 가입 완료!`);
@@ -1624,6 +1684,7 @@
             applyTheme(team);
             currentUser = { name, team, phone, temp: 10.0, accountType: 'personal' };
             localStorage.setItem('dugout_user_v1', JSON.stringify(currentUser));
+            sbFetch('profiles', { method: 'POST', body: JSON.stringify({ id: 'u_' + Date.now(), name, account_type: 'personal', team, phone, temp: 10.0 }) });
             syncAuthBtn();
             renderAuth();
             showToast(`⚾ ${name}님 가입 완료! 구단 테마가 적용됐어요.`);
@@ -1720,6 +1781,7 @@
   window.deleteComm = (id) => {
     customComm = customComm.filter(x => x.id !== id);
     localStorage.setItem('dugout_comm_v1', JSON.stringify(customComm));
+    sbFetch(`comm_posts?id=eq.${encodeURIComponent(id)}`, { method: 'DELETE' });
     renderComm();
     showToast('추천 글이 삭제됐어요.');
   };
@@ -2055,11 +2117,13 @@
       if (!title || !price) { showToast('상품명과 가격을 입력해 주세요!'); return; }
       if (price > retailPrice) { showToast('정가 초과 상품은 등록할 수 없어요!'); return; }
       if (!localMeet && !safeParcel) { showToast('직거래 또는 안전거래 중 하나는 선택해 주세요!'); return; }
-      customUsed.unshift({
+      const newUsed = {
         id: 'cu_' + Date.now(), dong, kind, retailPrice, title, price, localMeet, safeParcel,
         seller: currentUser ? currentUser.name : '소율님', isMine: true, desc: `정가 ${retailPrice.toLocaleString()}원 이하 클린 야구 중고거래 물품입니다.`
-      });
+      };
+      customUsed.unshift(newUsed);
       localStorage.setItem('dugout_used_v2', JSON.stringify(customUsed));
+      sbFetch('used_items', { method: 'POST', body: JSON.stringify({ id: newUsed.id, dong, team: '공용', kind, retail_price: retailPrice, title, price, local_meet: localMeet, safe_parcel: safeParcel, seller: newUsed.seller, description: newUsed.desc }) });
       myDong = dong;
       localStorage.setItem('dugout_dong', myDong);
       document.getElementById('sheetBackdrop').classList.remove('open');
@@ -2236,8 +2300,8 @@
   renderBanner();
   renderCats();
   renderItems();
-  renderSellers();
   updateSummary();
+  loadRemoteData();
 </script>
 </body>
 </html>
