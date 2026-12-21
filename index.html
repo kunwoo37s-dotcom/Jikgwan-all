@@ -230,53 +230,64 @@
   }
 
   .card {
-    background: var(--surface);
-    border: 1px solid var(--line);
+    background: #ffffff;
+    border: 1px solid #eef0f3;
     border-radius: 16px;
     overflow: hidden;
     display: flex;
     flex-direction: column;
     cursor: pointer;
-    transition: transform 0.12s ease;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    transition: transform 0.14s ease, box-shadow 0.14s ease;
   }
   .card:active { transform: scale(0.985); }
 
   .thumb {
     position: relative;
-    height: 124px;
+    height: 154px;
     display: grid;
     place-items: center;
-    background: #f3efe6;
-    border-bottom: 1px solid var(--line);
+    background: #f6f7f9;
+    border-bottom: 1px solid #f0f2f5;
+    overflow: hidden;
   }
-
-  @media (prefers-color-scheme: dark) {
-    .thumb { background: #222c26; }
+  .thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
   }
 
   .kind-tag {
     position: absolute;
-    top: 8px;
-    left: 8px;
-    padding: 3px 8px;
-    border-radius: 6px;
-    font-size: 11px;
+    top: 9px;
+    left: 9px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 10px;
     font-weight: 800;
     color: #fff;
+    letter-spacing: 0.2px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    z-index: 2;
   }
 
   .wish-btn {
     position: absolute;
-    top: 4px;
-    right: 4px;
-    width: 44px;
-    height: 44px;
+    top: 8px;
+    right: 8px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
     border: none;
-    background: transparent;
-    font-size: 18px;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(4px);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    font-size: 14px;
     cursor: pointer;
     display: grid;
     place-items: center;
+    z-index: 2;
   }
 
   .card-body {
@@ -799,6 +810,26 @@
   // 실제 정식 오픈 시 false로 바꾸면 예시 데이터는 모두 숨겨지고 실제 DB 글만 표시됩니다.
   const SHOW_SAMPLE_DATA = true;
 
+  const PHOTO_MAP = {
+    '슬로건': 'assets/slogan.png',
+    '슬로건 / 응원타월': 'assets/slogan.png',
+    '부채': 'assets/fan.png',
+    '승리부적': 'assets/charm.png',
+    '포카·응원봉 소품': 'assets/charm.png',
+    '커스텀 키링': 'assets/keyring.png',
+    '키링·스트랩': 'assets/keyring.png',
+    '굿즈존 행거': 'assets/hanger.png',
+    '굿즈존 행거 / 진열대': 'assets/hanger.png',
+    '진열·타공판': 'assets/hanger.png',
+    '레플리카 유니폼': 'assets/jersey.png',
+    '어센틱 유니폼': 'assets/jersey.png',
+    '공식 응원봉': 'assets/fan.png',
+    '싸인볼 / 기념구': 'assets/keyring.png'
+  };
+  function getItemPhoto(catOrKind) {
+    return PHOTO_MAP[catOrKind] || '';
+  }
+
   const ITEMS = [
     { id: 'c1', section: 'custom', cat: '슬로건', seller: '홈런공방', title: '반사 홀로그램 슬로건 (1장부터 주문제작)', price: 14000, sub: '최소 1장 · 당일시안', desc: '원하는 문구·컬러·폰트로 1장부터 제작 가능! 야간 직관 때 플래시 받으면 반짝이는 원단.' },
     { id: 'c2', section: 'custom', cat: '부채', seller: '홈런공방', title: '투명 아크릴 직관 부채 (도안 제작)', price: 9000, sub: '소량 제작 가능', desc: '직접 그린 그림이나 문구 파일만 올리면 튼튼한 투명 부채로 제작해 드려요.' },
@@ -1160,7 +1191,7 @@
             <div class="thumb">
               <span class="kind-tag" style="background:${tagColor}">${tagText}</span>
               <button class="wish-btn" data-wish="${u.id}" aria-label="찜하기">${wished ? '❤️' : '🤍'}</button>
-              ${u.photo ? `<img src="${u.photo}" alt="${u.title}" style="width:100%; height:100%; object-fit:cover;">` : itemSVG(u.title, u.safeParcel ? '#0e7a4d' : '#d98a16')}
+              ${u.photo ? `<img src="${u.photo}" alt="${u.title}">` : (getItemPhoto(u.kind) ? `<img src="${getItemPhoto(u.kind)}" alt="${u.title}">` : itemSVG(u.title, u.safeParcel ? '#0e7a4d' : '#d98a16'))}
             </div>
             <div class="card-body">
               <div class="maker-line">${sampleTag(u)}${u.cond === 'new' ? '<span style="display:inline-block; background:#e0f2fe; color:#0369a1; font-size:10px; font-weight:800; padding:1px 5px; border-radius:5px; margin-right:4px;">새상품</span>' : ''}📍 ${u.dong} · ${u.seller}</div>
@@ -1195,7 +1226,7 @@
           <div class="thumb">
             <span class="kind-tag" style="background:${isCustom ? 'var(--stitch)' : 'var(--navy)'}">${isCustom ? '주문제작' : '완제품'}</span>
             <button class="wish-btn" data-wish="${g.id}" aria-label="찜하기">${wished ? '❤️' : '🤍'}</button>
-            ${itemSVG(g.cat, isCustom ? '#c9332b' : '#1c3d6e')}
+            ${getItemPhoto(g.cat) ? `<img src="${getItemPhoto(g.cat)}" alt="${g.title}">` : itemSVG(g.cat, isCustom ? '#c9332b' : '#1c3d6e')}
           </div>
           <div class="card-body">
             <div class="maker-line">${sampleTag(g)}${g.seller} · ${g.cat}</div>
