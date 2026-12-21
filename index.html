@@ -42,13 +42,13 @@
   .stadium-top {
     background: var(--turf);
     color: #fff;
-    padding: calc(14px + env(safe-area-inset-top)) 16px 14px;
+    padding: calc(18px + env(safe-area-inset-top)) 16px 18px;
     border-bottom: none;
     box-shadow:
-      inset 0 3px 0 var(--turf),
-      inset 0 5px 0 var(--banner-line, #ffffff),
-      inset 0 -3px 0 var(--turf),
-      inset 0 -5px 0 var(--banner-line, #ffffff);
+      inset 0 4px 0 var(--turf),
+      inset 0 6.5px 0 var(--banner-line, #ffffff),
+      inset 0 -4px 0 var(--turf),
+      inset 0 -6.5px 0 var(--banner-line, #ffffff);
   }
 
   .top-row {
@@ -68,9 +68,9 @@
   }
 
   .brand-badge {
-    width: 36px;
-    height: 36px;
-    border-radius: 11px;
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
     background: #ffffff;
     display: grid;
     place-items: center;
@@ -88,7 +88,7 @@
   .brand h1 {
     margin: 0;
     font-family: 'yg-jalnan', 'Pretendard', sans-serif;
-    font-size: 21px;
+    font-size: 24px;
     font-weight: 400;
     letter-spacing: 0.2px;
     line-height: 1.1;
@@ -675,7 +675,6 @@
 <header class="stadium-top">
   <div class="top-row">
     <div class="brand">
-      <button class="menu-btn" id="openDrawerBtn" aria-label="전체 메뉴 열기">☰</button>
       <div class="brand-badge" aria-hidden="true">
         <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
           <circle cx="16" cy="17" r="11" fill="#ffffff" stroke="#171d19" stroke-width="1.8"/>
@@ -694,8 +693,9 @@
         <p>제작 · 소품 · 정가이하 중고 &amp; 무암표 티켓양도</p>
       </div>
     </div>
-    <div style="display:flex; gap:6px; align-items:center; flex-shrink:0;">
-      <button class="seller-btn" id="openAuthBtn" style="padding:0 11px;">👤 로그인</button>
+    <div style="display:flex; gap:8px; align-items:center; flex-shrink:0;">
+      <button class="seller-btn" id="openAuthBtn" style="padding:0 12px;">👤 로그인</button>
+      <button class="menu-btn" id="openDrawerBtn" aria-label="전체 메뉴 열기">☰</button>
     </div>
   </div>
 </header>
