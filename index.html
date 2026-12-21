@@ -91,8 +91,8 @@
   }
 
   @font-face {
-    font-family: 'Dovemayo_wild';
-    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2302@1.1/Dovemayo_wild.woff2') format('woff2');
+    font-family: 'yg-jalnan';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_four@1.2/JalnanOTF00.woff') format('woff');
     font-weight: normal;
     font-style: normal;
     font-display: swap;
@@ -100,11 +100,12 @@
 
   .brand h1 {
     margin: 0;
-    font-family: 'Dovemayo_wild', 'Pretendard', sans-serif;
-    font-size: 27px;
-    font-weight: 700;
-    letter-spacing: 0.3px;
-    line-height: 1.08;
+    font-family: 'yg-jalnan', 'Pretendard', sans-serif;
+    font-size: 23px;
+    font-weight: 400;
+    letter-spacing: 0.2px;
+    line-height: 1.1;
+    filter: url(#crayonWobble);
   }
 
   .brand p {
@@ -638,6 +639,14 @@
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute; pointer-events:none;" aria-hidden="true">
+  <defs>
+    <filter id="crayonWobble" x="-5%" y="-10%" width="110%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.14" numOctaves="3" result="noise" seed="7"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+</svg>
 
 <header class="stadium-top">
   <div class="top-row">
