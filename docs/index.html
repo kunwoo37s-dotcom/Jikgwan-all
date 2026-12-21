@@ -1820,7 +1820,7 @@
     document.getElementById('submitStayBtn').onclick = () => {
       const title = document.getElementById('cTitle').value.trim();
       if (!title) { showToast('숙소명을 입력해 주세요!'); return; }
-      customComm.unshift({
+      const stayObj = {
         id: 'cm_' + Date.now(), kind: 'stay',
         stadium: document.getElementById('cStadium').value,
         title,
@@ -1829,7 +1829,9 @@
         author: currentUser.name, temp: '사업자',
         desc: document.getElementById('cDesc').value.trim() || '원정팬 환영합니다!',
         badge: '🏨 제휴 숙소'
-      });
+      };
+      customComm.unshift(stayObj);
+      sbFetch('comm_posts', { method: 'POST', body: JSON.stringify({ id: stayObj.id, kind: 'stay', stadium: stayObj.stadium, title: stayObj.title, price: stayObj.price, distance: stayObj.distance, author: stayObj.author, temp: '사업자', description: stayObj.desc, badge: stayObj.badge }) });
       localStorage.setItem('dugout_comm_v1', JSON.stringify(customComm));
       document.getElementById('sheetBackdrop').classList.remove('open');
       renderComm();
@@ -1866,12 +1868,13 @@
       if (isEdit) {
         Object.assign(editing, { stadium, title, price, distance, desc });
         localStorage.setItem('dugout_comm_v1', JSON.stringify(customComm));
+        sbFetch(`comm_posts?id=eq.${encodeURIComponent(editing.id)}`, { method: 'PATCH', body: JSON.stringify({ stadium, title, price, distance, description: desc }) });
         document.getElementById('sheetBackdrop').classList.remove('open');
         renderComm();
         showToast('맛집 글이 수정됐어요!');
         return;
       }
-      customComm.unshift({
+      const foodObj = {
         id: 'cm_' + Date.now(),
         kind: 'food', stadium, title, price, distance,
         author: currentUser ? currentUser.name : '소율님',
@@ -1879,7 +1882,9 @@
         temp: currentUser ? (currentUser.temp ?? 10.0).toFixed(1) + '°C' : '10.0°C',
         desc,
         badge: '🍜 구장 맛집'
-      });
+      };
+      customComm.unshift(foodObj);
+      sbFetch('comm_posts', { method: 'POST', body: JSON.stringify({ id: foodObj.id, kind: 'food', stadium, title, price, distance, author: foodObj.author, temp: foodObj.temp, description: desc, badge: foodObj.badge }) });
       localStorage.setItem('dugout_comm_v1', JSON.stringify(customComm));
       document.getElementById('sheetBackdrop').classList.remove('open');
       renderComm();
@@ -2020,13 +2025,15 @@
       if (!priceEach) { showToast('1매당 양도 가격을 입력해 주세요!'); return; }
       if (!document.getElementById('tAgree').checked) { showToast('암표 재판매 금지 약관에 동의해 주세요!'); return; }
       if (priceEach > retailEach) { showToast('암표는 등록할 수 없어요!'); return; }
-      customTickets.unshift({
+      const newTicket = {
         id: 'ct_' + Date.now(), dayType, stadium, seat,
         seatDetail: `${block} ${row} ${num}`,
         date: `${gameDate} ${gameTime}`,
         qty, retailEach, priceEach, seller: currentUser ? currentUser.name : '소율님', isMine: true,
         desc: '암표 없이 정가 이하로 양도합니다. 모바일 티켓 안전결제!'
-      });
+      };
+      customTickets.unshift(newTicket);
+      sbFetch('tickets', { method: 'POST', body: JSON.stringify({ id: newTicket.id, day_type: dayType, stadium, seat, seat_detail: newTicket.seatDetail, game_date: newTicket.date, qty, retail_each: retailEach, price_each: priceEach, seller: newTicket.seller, description: newTicket.desc }) });
       localStorage.setItem('dugout_tickets_v1', JSON.stringify(customTickets));
       document.getElementById('sheetBackdrop').classList.remove('open');
       switchMode('ticket');
