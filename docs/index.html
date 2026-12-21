@@ -928,11 +928,10 @@
     const btn = document.getElementById('openAuthBtn');
     if (!btn) return;
     if (!currentUser) {
+      btn.style.display = 'inline-flex';
       btn.textContent = '👤 로그인';
     } else {
-      btn.textContent = currentUser.accountType === 'business'
-        ? `🏪 ${currentUser.name}`
-        : `👤 ${currentUser.name}`;
+      btn.style.display = 'none';
     }
   }
 
@@ -2372,13 +2371,13 @@
         <strong style="font-size:16px;">⚾ 직관의 모든것 메뉴</strong>
         <button class="close-btn" id="closeDrawerBtn">✕</button>
       </div>
-      <div class="detail-box" style="margin:0; cursor:pointer;" id="drawerProfileBox">
+      <div class="detail-box" style="margin:0; cursor:pointer; background:var(--turf); color:#fff; border:2px solid var(--banner-line, #ffffff);" id="drawerProfileBox">
         ${currentUser ? `
-          <div style="font-size:14px; font-weight:800;">${currentUser.name}님 <span style="color:${lv.color}; font-size:12px;">${lv.lv}</span></div>
-          <div style="font-size:11px; color:var(--muted); margin-top:3px;">🔥 ${(currentUser.temp ?? 10.0).toFixed(1)}°C · ${activeTheme}</div>
+          <div style="font-size:14px; font-weight:800; color:#fff;">${currentUser.name}님 <span style="background:rgba(255,255,255,0.22); color:#fff; padding:2px 7px; border-radius:999px; font-size:11px; margin-left:4px;">${lv.lv}</span></div>
+          <div style="font-size:11px; color:rgba(255,255,255,0.88); margin-top:4px;">🔥 ${(currentUser.temp ?? 10.0).toFixed(1)}°C · ${activeTheme}</div>
         ` : `
-          <div style="font-size:13px; font-weight:800;">👤 로그인 / 회원가입</div>
-          <div style="font-size:11px; color:var(--muted); margin-top:2px;">내 구단 색상 테마 &amp; 좌석 등급 관리</div>
+          <div style="font-size:13px; font-weight:800; color:#fff;">👤 로그인 / 회원가입</div>
+          <div style="font-size:11px; color:rgba(255,255,255,0.88); margin-top:2px;">내 구단 색상 테마 &amp; 좌석 등급 관리</div>
         `}
       </div>
       <div style="display:flex; flex-direction:column; gap:7px;">
