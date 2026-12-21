@@ -897,7 +897,7 @@
     document.documentElement.style.setProperty('--turf', t.turf);
     document.documentElement.style.setProperty('--turf-deep', t.deep);
     document.documentElement.style.setProperty('--stitch', t.accent);
-    document.documentElement.style.setProperty('--banner-line', t.turf === t.accent ? '#ffffff' : t.accent);
+    document.documentElement.style.setProperty('--banner-line', (t.turf === t.accent || themeName === '두산 베어스') ? '#ffffff' : t.accent);
   }
 
   function getLevelInfo(temp) {
