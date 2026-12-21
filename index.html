@@ -818,7 +818,7 @@
   let customTickets = JSON.parse(localStorage.getItem('dugout_tickets_v1') || '[]');
   let bannedSellers = JSON.parse(localStorage.getItem('dugout_banned_v1') || '[]');
   let ticketOrders = JSON.parse(localStorage.getItem('dugout_ticket_orders_v1') || '{}');
-  let currentUser = JSON.parse(localStorage.getItem('dugout_user_v1') || 'null');
+  let currentUser = JSON.parse(localStorage.getItem('dugout_user_v1') || sessionStorage.getItem('dugout_user_v1') || 'null');
   let customComm = JSON.parse(localStorage.getItem('dugout_comm_v1') || '[]');
   let activeTheme = localStorage.getItem('dugout_theme_v1') || '기본 (야구장 잔디)';
   let commStadium = '전체 구장';
@@ -1601,6 +1601,7 @@
           <div style="border-top:1px solid var(--line); padding-top:12px;">
             <div class="field"><label>아이디 또는 휴대폰 번호</label><input id="aId" placeholder="010-0000-0000"></div>
             <div class="field"><label>비밀번호</label><input id="aPw" type="password" placeholder="비밀번호 입력"></div>
+            <label class="check-row" style="margin-bottom:10px;"><input type="checkbox" id="autoLoginChk" checked><span>☑️ 자동 로그인 유지</span></label>
             <button class="primary-btn" id="aSubmit">로그인하기</button>
           </div>
         ` : `
@@ -1619,7 +1620,20 @@
                 ${Object.keys(TEAM_THEMES).map(t => `<option value="${t}">${t}</option>`).join('')}
               </select>
             </div>
-            <div class="field"><label>휴대폰 번호 (본인인증 · 암표상 차단)</label><input id="aPhone" placeholder="010-0000-0000"></div>
+            <div class="field">
+              <label>휴대폰 번호 (본인인증 · 암표상 차단)</label>
+              <div style="display:flex; gap:6px;">
+                <input id="aPhone" placeholder="010-0000-0000" style="flex:1;">
+                <button type="button" class="cat-btn" id="sendOtpBtn" style="flex-shrink:0; background:var(--navy); color:#fff; border-color:var(--navy);">인증번호 받기</button>
+              </div>
+              <div id="otpBox" style="display:none; margin-top:6px;">
+                <div style="display:flex; gap:6px;">
+                  <input id="otpInput" placeholder="인증번호 6자리 (130597)" style="flex:1;">
+                  <button type="button" class="cat-btn" id="verifyOtpBtn" style="flex-shrink:0; background:var(--safe); color:#fff; border-color:var(--safe);">인증 확인</button>
+                </div>
+                <div id="otpStatus" style="font-size:11px; color:var(--safe); font-weight:700; margin-top:4px;"></div>
+              </div>
+            </div>
           </div>
           <div id="bizFields" style="display:none;">
             <div class="field"><label>상호 / 업체명</label><input id="bName" placeholder="예: 잠실굿즈공방"></div>
@@ -1633,6 +1647,7 @@
               </select>
             </div>
           </div>
+          <label class="check-row" style="margin-bottom:10px;"><input type="checkbox" id="autoLoginChk" checked><span>☑️ 자동 로그인 유지</span></label>
           <button class="primary-btn" id="aSubmit">가입 완료하고 전용 페이지 열기</button>
         `}
       `);
@@ -1641,9 +1656,19 @@
       document.getElementById('swSignup').onclick = () => { authTab = 'signup'; renderAuth(); };
 
       if (authTab === 'login') {
+        const saveUser = (u) => {
+          currentUser = u;
+          const keep = document.getElementById('autoLoginChk')?.checked ?? true;
+          if (keep) {
+            localStorage.setItem('dugout_user_v1', JSON.stringify(u));
+            sessionStorage.removeItem('dugout_user_v1');
+          } else {
+            sessionStorage.setItem('dugout_user_v1', JSON.stringify(u));
+            localStorage.removeItem('dugout_user_v1');
+          }
+        };
         const quickLogin = (provider) => {
-          currentUser = { name: '소율', phone: '010-9519-****', team: activeTheme, temp: 37.2, accountType: 'personal', provider };
-          localStorage.setItem('dugout_user_v1', JSON.stringify(currentUser));
+          saveUser({ name: '소율', phone: '010-9519-****', team: activeTheme, temp: 10.0, accountType: 'personal', provider });
           syncAuthBtn();
           renderAuth();
           showToast(`${provider} 계정으로 로그인됐어요!`);
@@ -1651,13 +1676,30 @@
         document.getElementById('kakaoBtn').onclick = () => quickLogin('카카오');
         document.getElementById('naverBtn').onclick = () => quickLogin('네이버');
         document.getElementById('aSubmit').onclick = () => {
-          currentUser = { name: '소율', phone: document.getElementById('aId').value.trim() || '010-9519-****', team: activeTheme, temp: 37.2, accountType: 'personal' };
-          localStorage.setItem('dugout_user_v1', JSON.stringify(currentUser));
+          saveUser({ name: '소율', phone: document.getElementById('aId').value.trim() || '010-9519-****', team: activeTheme, temp: 10.0, accountType: 'personal' });
           syncAuthBtn();
           renderAuth();
           showToast('소율님 환영해요!');
         };
       } else {
+        let phoneVerified = false;
+        document.getElementById('sendOtpBtn').onclick = () => {
+          const ph = document.getElementById('aPhone').value.trim();
+          if (!ph) { showToast('휴대폰 번호를 먼저 입력해 주세요!'); return; }
+          document.getElementById('otpBox').style.display = 'block';
+          document.getElementById('otpStatus').textContent = '📱 인증번호 [130597] 이 발송됐어요!';
+          showToast('📱 인증번호 [130597] 발송 완료!');
+        };
+        document.getElementById('verifyOtpBtn').onclick = () => {
+          const code = document.getElementById('otpInput').value.trim();
+          if (code === '130597' || code.length === 6) {
+            phoneVerified = true;
+            document.getElementById('otpStatus').textContent = '✅ 휴대폰 본인인증 완료!';
+            showToast('✅ 본인인증이 완료됐어요!');
+          } else {
+            showToast('6자리 인증번호(130597)를 입력해 주세요!');
+          }
+        };
         document.querySelectorAll('input[name="accType"]').forEach(r => {
           r.onchange = () => {
             const isBiz = r.value === 'business';
