@@ -43,7 +43,7 @@
     background: var(--turf);
     color: #fff;
     padding: calc(18px + env(safe-area-inset-top)) 16px 16px;
-    border-bottom: 7px double var(--stitch);
+    border-bottom: 7px double var(--banner-line, var(--stitch));
   }
 
   .top-row {
@@ -892,6 +892,7 @@
     document.documentElement.style.setProperty('--turf', t.turf);
     document.documentElement.style.setProperty('--turf-deep', t.deep);
     document.documentElement.style.setProperty('--stitch', t.accent);
+    document.documentElement.style.setProperty('--banner-line', t.turf === t.accent ? '#ffffff' : t.accent);
   }
 
   function getLevelInfo(temp) {
